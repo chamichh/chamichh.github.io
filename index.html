@@ -1364,6 +1364,25 @@
       });
       backdrop.classList.remove('active');
       activePopover = null;
+      // Unlock body scroll on mobile
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      if (window._scrollLockY !== undefined) {
+        window.scrollTo(0, window._scrollLockY);
+        delete window._scrollLockY;
+      }
+    }
+
+    function lockBodyScroll() {
+      if (window.innerWidth <= 768) {
+        window._scrollLockY = window.scrollY;
+        document.body.style.position = 'fixed';
+        document.body.style.top = '-' + window._scrollLockY + 'px';
+        document.body.style.width = '100%';
+        document.body.style.overflow = 'hidden';
+      }
     }
 
     // Tool chip clicks
@@ -1392,6 +1411,7 @@
         positionPopover(toolPopover, this);
         backdrop.classList.add('active');
         activePopover = 'tool-' + id;
+        lockBodyScroll();
       });
 
       chip.addEventListener('keydown', function(e) {
@@ -1425,6 +1445,7 @@
         positionPopover(svcPopover, this);
         backdrop.classList.add('active');
         activePopover = 'svc-' + id;
+        lockBodyScroll();
       });
     });
 
@@ -1464,8 +1485,10 @@
             c.style.transition = 'none';
             var detail = c.querySelector('.exp-detail');
             var inner = c.querySelector('.exp-detail-inner');
+            var content = c.querySelector('.exp-detail-content');
             if (detail) detail.style.transition = 'none';
             if (inner) inner.style.transition = 'none';
+            if (content) content.style.transition = 'none';
             c.classList.remove('exp-expanded');
           });
 
@@ -1485,8 +1508,10 @@
               c.style.transition = '';
               var detail = c.querySelector('.exp-detail');
               var inner = c.querySelector('.exp-detail-inner');
+              var content = c.querySelector('.exp-detail-content');
               if (detail) detail.style.transition = '';
               if (inner) inner.style.transition = '';
+              if (content) content.style.transition = '';
             });
           });
         }
@@ -1508,9 +1533,10 @@
     });
 
     // Close popovers on scroll (prevents floating disconnected panels)
+    // Skip on mobile when body scroll is locked (position:fixed)
     var scrollCloseTimer = null;
     window.addEventListener('scroll', function() {
-      if (activePopover) {
+      if (activePopover && document.body.style.position !== 'fixed') {
         if (scrollCloseTimer) clearTimeout(scrollCloseTimer);
         scrollCloseTimer = setTimeout(function() {
           closeAllPopovers();
