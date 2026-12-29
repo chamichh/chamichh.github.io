@@ -135,6 +135,11 @@ html:not([lang="lv"]) [data-key="leak"] .giant { font-size: clamp(52px, 7.2vw, 1
 .desk-hits { position: fixed; inset: 0; z-index: 3; pointer-events: none; visibility: hidden; }
 .desk-hits .hit { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; }
 .desk-hits .hit:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+/* Round 20: the services desk opens its scenes; on the yellow ground the focus ring is ink. Its words leave fast and the next section's arrive gently. */
+.svc-hits .hit:focus-visible { outline-color: var(--ink); }
+.hold.leave { animation: svc-leave 220ms cubic-bezier(0.23, 1, 0.32, 1) forwards; } .hold.arrive { animation: svc-arrive 520ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes svc-leave { to { opacity: 0; translate: 0 -14px; } } @keyframes svc-arrive { from { opacity: 0; translate: 0 18px; } }
+section[tabindex="-1"]:focus { outline: none; }
 .veil { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: 0; }
 .tags .chip { transition: background-color 160ms ease, color 160ms ease; } .tags .chip.on { background: #fff; color: var(--blue); }
 .hero .hero-text { z-index: 4; pointer-events: none; } .hero .hero-text > * { position: relative; z-index: 4; pointer-events: auto; }

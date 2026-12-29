@@ -155,6 +155,26 @@ async function start() {
       a.addEventListener('pointerenter', () => { DK.hot = i; }); a.addEventListener('pointerleave', () => { if (DK.hot === i) DK.hot = -1; }); a.addEventListener('focus', () => { DK.hot = i; }); a.addEventListener('blur', () => { if (DK.hot === i) DK.hot = -1; });
       a.addEventListener('click', (ev) => { const sec = document.getElementById(it.to); if (!sec || still.matches || DK.dive) return; ev.preventDefault(); let el = sec, bg = ''; while (el && el !== document.documentElement) { bg = getComputedStyle(el).backgroundColor; if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') break; bg = ''; el = el.parentElement; } DK.veil.style.background = bg || '#fff'; DK.dive = { i, t: 0, sec, jumped: 0, fade: 1 }; });
       DK.box.append(a); return a; }); };
+  // Round 20: the services desk is a set of links too. A click plays the scroll transition from 'offer' straight to that service's key:
+  // the camera swoops in close and settles, the other two shrink where they stand, and the page lands on the section without a cut.
+  const SV = { items: null, src: null, groups: [], lifts: new Float32Array(3), hot: -1, shown: -2, links: [], box: null }; let FLY = null;
+  if (KEYS.offer) { SV.box = document.createElement('div'); SV.box.className = 'desk-hits svc-hits'; document.body.append(SV.box); }
+  const placeHit = (el, it, lz, vp) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const dx of [-1, 1]) for (const dy of [-1, 1]) for (const z of [0, it.z + lz]) { const [sx, sy] = toScreen(vp, it.c[0] + dx * it.h[0], it.c[1] + dy * it.h[1], z); x0 = Math.min(x0, sx); y0 = Math.min(y0, sy); x1 = Math.max(x1, sx); y1 = Math.max(y1, sy); }
+    const key = `${x0.toFixed(0)},${y0.toFixed(0)},${(x1 - x0).toFixed(0)},${(y1 - y0).toFixed(0)}`; if (el._box === key) return; el._box = key; const a = el.style; a.transform = `translate(${x0.toFixed(0)}px, ${y0.toFixed(0)}px)`; a.width = `${(x1 - x0).toFixed(0)}px`; a.height = `${(y1 - y0).toFixed(0)}px`; };
+  const stopScroll = (ev) => ev.preventDefault(), stopKeys = (ev) => { if ([' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(ev.key)) ev.preventDefault(); };
+  const fly = (it, kk, keyboard) => { FLY = { i: SV.items.indexOf(it), to: it.key, kb: { ...KEYS[it.key], sync: 1 }, id: it.to, y: kk.y, k: 0, keyboard, swing: [-0.2, 0.22, -0.2][it.tag] || 0 }; SV.hot = -1;
+    const out = $('[data-key="offer"] .hold'); if (out) out.classList.add('leave'); addEventListener('wheel', stopScroll, { passive: false }); addEventListener('touchmove', stopScroll, { passive: false }); addEventListener('keydown', stopKeys); };
+  const landFly = () => { const v = FLY; FLY = null; removeEventListener('wheel', stopScroll); removeEventListener('touchmove', stopScroll); removeEventListener('keydown', stopKeys);
+    const out = $('[data-key="offer"] .hold'); if (out) out.classList.remove('leave');
+    const sec = document.getElementById(v.id), hold = sec && $('.hold', sec); if (hold) { hold.classList.remove('arrive'); void hold.offsetWidth; hold.classList.add('arrive'); hold.addEventListener('animationend', () => hold.classList.remove('arrive'), { once: true }); }
+    history.replaceState(null, '', `#${v.id}`); if (v.keyboard && sec) { sec.tabIndex = -1; sec.focus({ preventScroll: true }); } };
+  const svcLinks = () => { SV.src = poses; SV.items = poses.offerItems || null; if (!SV.items || !SV.box) { SV.items = null; return; }
+    const pose = poses.offer; SV.groups = SV.items.map((it) => { const g = []; for (let s = 0; s < N; s++) { const o = s * STRIDE; if (pose[o + 8] <= 0) continue; if (Math.abs(pose[o] - it.c[0]) <= it.h[0] && Math.abs(pose[o + 1] - it.c[1]) <= it.h[1]) g.push(s); } return g; });
+    if (SV.links.length) return;
+    SV.links = SV.items.map((it, i) => { const a = document.createElement('a'); a.href = `#${it.to}`; a.className = 'hit'; a.style.zIndex = it.low ? 0 : 1; a.setAttribute('aria-label', [].concat(W.offer[it.tag] || it.to).join(', '));
+      a.addEventListener('pointerenter', () => { SV.hot = i; }); a.addEventListener('pointerleave', () => { if (SV.hot === i) SV.hot = -1; }); a.addEventListener('focus', () => { SV.hot = i; }); a.addEventListener('blur', () => { if (SV.hot === i) SV.hot = -1; });
+      a.addEventListener('click', (ev) => { const kk = keys.find((q) => q.k === it.key); if (!kk || still.matches || FLY || DK.dive) return; ev.preventDefault(); fly(it, kk, ev.detail === 0); });
+      SV.box.append(a); return a; }); };
   // B: the film first fills the screen, then lands on the desk as one of the works (a perspective map onto its sheet).
   const MO = HV === 7 && !still.matches ? { k: 0, go: false, fixed: false } : null;
   if (MO) { MO.layer = document.createElement('div'); MO.layer.className = 'morph'; MO.box = document.createElement('div'); MO.box.className = 'mbox'; MO.layer.append(MO.box); document.body.append(MO.layer); MO.box.append(video); window.__morph = (k) => { MO.k = k; MO.fixed = true; }; }
@@ -172,7 +192,7 @@ async function start() {
     if (t <= 0 || A === B) return cur.set(A); if (t >= 1) return cur.set(B);
     const liftMax = kb.lift ?? 1.5, plain = kb.slam || kb.lift;
     for (let i = 0; i < N; i++) {
-      const o = i * STRIDE, id = kb.rows ? (i + 13) % 14 : i, dl = (kb.slam ? (i % 3) / 3 : rand(id, 9)) * 0.42, u = ease(clamp((t - dl) / 0.58)), hump = Math.sin(Math.PI * u), sa = A[o + 8], sb = B[o + 8];
+      const o = i * STRIDE, id = kb.rows ? (i + 13) % 14 : i, dl = (kb.slam ? (i % 3) / 3 : kb.sync ? 0 : rand(id, 9)) * 0.42, u = ease(clamp((t - dl) / 0.58)), hump = Math.sin(Math.PI * u), sa = A[o + 8], sb = B[o + 8];
       if (sa === 0 && sb === 0) { cur[o + 8] = cur[o + 9] = cur[o + 10] = 0; continue; }
       for (let k = 0; k < 4; k++) cur[o + k] = mix(A[o + k], B[o + k], u);
       const far = Math.min(1, Math.hypot(A[o] - B[o], A[o + 1] - B[o + 1]) / 1.5);
@@ -196,6 +216,7 @@ async function start() {
     let i = 0; while (i < keys.length - 2 && y >= keys[i + 1].y) i++;
     target = clamp(i + (y - keys[i].y) / Math.max(1, keys[i + 1].y - keys[i].y), 0, keys.length - 1); if (y < keys[0].y) target = 0;
     if (still.matches) p = Math.round(target); else { if (Math.abs(target - p) > 1.4) p = target - Math.sign(target - p) * 1.4; p += (target - p) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - p) < 0.0004) p = target; }
+    if (FLY && FLY.land) { p = target; landFly(); }
     if (MO) { if (MO.go && !MO.fixed) MO.k = Math.min(1, MO.k + dt / 1.15); MO.e = MO.fixed ? MO.k : Math.max(MO.k, clamp(y / (vh * 0.55))); }
     if (covered) { if (canvas.dataset.on !== '0') { canvas.dataset.on = '0'; canvas.style.visibility = 'hidden'; video.pause(); } return; }
     // A slower machine gets a slightly coarser picture instead of a stuttering one.
@@ -210,13 +231,17 @@ async function start() {
     if (small.matches) holds.forEach((h) => { const r = h.getBoundingClientRect(); if (r.bottom > -40 && r.top < vh) h.style.opacity = clamp(1 + (r.bottom - vh + 24) / (vh * 0.16)); });
     { const y0 = PIN && !small.matches && keys[1] ? keys[1].y : 0; if (y < y0 + vh * 1.2) { const o = PIN && small.matches ? clamp(1.3 - y / (vh * 0.3)) : clamp(1.15 - (y - y0) / (vh * 0.42)); heroText.style.opacity = o; heroText.style.visibility = o < 0.01 ? 'hidden' : ''; if (HV === 2) for (const el of heroText.children) el.style.opacity = o; } else if (heroText.style.visibility !== 'hidden') { heroText.style.opacity = 0; heroText.style.visibility = 'hidden'; /* Round 19: a jump past the opening hides it too (the arrow is fixed to the screen) */ } }
     if (small.matches) fades.forEach((el) => { const v = clamp((el.getBoundingClientRect().top / vh - 0.44) / 0.07); el.style.opacity = el.parentNode.dataset.pick && !el.classList.contains('on') ? v * 0.72 : v; });
-    const n = Math.min(Math.floor(p), keys.length - 2), ka = KEYS[keys[n].k], kb = KEYS[keys[n + 1].k], f = clamp(p - n), t = still.matches ? Math.round(f) : kb.early ? clamp((f - 0.03) / 0.4) : hold(f);
+    const n = Math.min(Math.floor(p), keys.length - 2), f = clamp(p - n); let kA = keys[n].k, kB = keys[n + 1].k, ka = KEYS[kA], kb = KEYS[kB], t = still.matches ? Math.round(f) : kb.early ? clamp((f - 0.03) / 0.4) : hold(f);
+    if (FLY) { if (!window.__flyAt) FLY.k = Math.min(1, FLY.k + dt / 1.4); else FLY.k = window.__flyAt; kA = 'offer'; kB = FLY.to; ka = KEYS[kA]; kb = KEYS[kB]; t = FLY.k;
+      if (FLY.k >= 1 && !FLY.land) { FLY.land = 1; root.style.scrollBehavior = 'auto'; scrollTo(0, FLY.y); root.style.scrollBehavior = ''; } }
     if (intro < 1) intro = Math.min(1, intro + dt / 2.1);
-    if (intro < 1 && n === 0 && t === 0) blend(poses.burst, poses[KEYS.hero.pose], clamp(intro * 1.12 - 0.12), { lift: HV ? 2 : undefined }); else blend(poses[ka.pose], poses[kb.pose], t, kb);
+    if (intro < 1 && n === 0 && t === 0) blend(poses.burst, poses[KEYS.hero.pose], clamp(intro * 1.12 - 0.12), { lift: HV ? 2 : undefined }); else if (FLY) blend(poses[ka.pose], poses[kb.pose], clamp(FLY.k / 0.8), FLY.kb); else blend(poses[ka.pose], poses[kb.pose], t, kb); /* Round 20: in a flight the other works shrink whole, all their parts at once, before the camera comes close */
 
     // Life: the storm drifts, and the hand of the reader stirs the air.
     const fl = (ka.float || 0) * (1 - t) + (kb.float || 0) * t; mouse.x += (mouse.tx - mouse.x) * (1 - Math.exp(-dt * 5)); mouse.y += (mouse.ty - mouse.y) * (1 - Math.exp(-dt * 5));
-    const e = ease(t), ca = cams[keys[n].k], cb = cams[keys[n + 1].k], cam = {}; for (const k of ['dist', 'pitch', 'yaw', 'roll', 'sx', 'sy']) cam[k] = mix(ca[k], cb[k], e); cam.look = ca.look.map((v, k) => mix(v, cb.look[k], e));
+    const e = ease(t), ca = cams[kA], cb = cams[kB], cam = {}; for (const k of ['dist', 'pitch', 'yaw', 'roll', 'sx', 'sy']) cam[k] = mix(ca[k], cb[k], e); cam.look = ca.look.map((v, k) => mix(v, cb.look[k], e));
+    // Round 20: on the way the camera dives in closer than it lands and swings round the work, then settles back as the scene opens.
+    if (FLY) { const s = Math.sin(Math.PI * e); cam.dist *= 1 - 0.3 * s; cam.yaw += FLY.swing * s; cam.pitch += 0.12 * s; }
     if (fl > 0 && !still.matches) {
       const s = now / 1000, half = Math.tan(FOV / 2) * cam.dist, hx = mouse.x * half * aspect(), hy = mouse.y * half;
       for (let q = 0; q < N; q++) {
@@ -264,6 +289,11 @@ async function start() {
     if (DK.items) { const live = heroW > 0.5 && intro >= 1 && !DK.dive && !(MO && MO.e < 1);
       for (let i = 0; i < DK.items.length; i++) { DK.lifts[i] += ((live && i === DK.hot ? 1 : 0) - DK.lifts[i]) * (still.matches ? 1 : 1 - Math.exp(-dt * 10)); const l = DK.lifts[i] * heroW; if (l < 0.002) continue; for (const s of DK.groups[i]) cur[s * STRIDE + 2] += l * 0.42; }
       const hot = live && DK.hot >= 0 ? DK.items[DK.hot].tag : -1; if (hot !== DK.shown) { DK.shown = hot; for (const t of tags) if (t.set === KEYS.hero.tags) t.el.classList.toggle('on', t.i === hot); } }
+    if (SV.box && SV.src !== poses) svcLinks();
+    const svW = (ka.pose === 'offer' ? 1 - e : 0) + (kb.pose === 'offer' ? e : 0);
+    if (SV.items) { const live = svW > 0.5 && !FLY && !DK.dive;
+      for (let i = 0; i < SV.items.length; i++) { const goal = FLY ? (i === FLY.i ? 1 : 0) : live && i === SV.hot ? 1 : 0; SV.lifts[i] += (goal - SV.lifts[i]) * (still.matches ? 1 : 1 - Math.exp(-dt * 10)); const l = SV.lifts[i] * (FLY ? 1 - t : svW); if (l < 0.002) continue; for (const s of SV.groups[i]) cur[s * STRIDE + 2] += l * 0.28; }
+      const hot = live && SV.hot >= 0 ? SV.items[SV.hot].tag : -1; if (hot !== SV.shown) { SV.shown = hot; for (const tg of tags) if (tg.set === 'offer') tg.el.classList.toggle('on', tg.i === hot); } }
     if (DK.pose === 'h-anon' && poses.redact && heroW > 0) { const ph = (now / 1000) % 7.5, R = poses.redact, base = poses['h-anon']; for (let k = 0; k < R.n; k++) { const o = (R.first + k) * STRIDE, full = base[o + 8], g = still.matches ? 1 : clamp((ph - 1.1 - k * 0.55) / 0.35) * clamp((7.2 - ph) / 0.3), sw = Math.max(0.0005, mix(full, full * g, heroW)); cur[o] -= (full - sw) / 2; cur[o + 8] = sw; } }
 
     // Film: plays only when its sheet is in view.
@@ -275,6 +305,7 @@ async function start() {
     const C = camera(cam, aspect()); desk.data.set(cur); desk.draw(C, look);
     if (DK.items) { const show = heroW > 0.5 && intro >= 1 && !DK.dive && !(MO && MO.e < 1); if (DK.box.style.visibility !== (show ? 'visible' : 'hidden')) DK.box.style.visibility = show ? 'visible' : 'hidden';
       if (show) DK.items.forEach((it, i) => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const lz = DK.lifts[i] * 0.42; for (const dx of [-1, 1]) for (const dy of [-1, 1]) for (const z of [0, it.z + lz]) { const [sx, sy] = toScreen(C.vp, it.c[0] + dx * it.h[0], it.c[1] + dy * it.h[1], z); x0 = Math.min(x0, sx); y0 = Math.min(y0, sy); x1 = Math.max(x1, sx); y1 = Math.max(y1, sy); } const el = DK.links[i], key = `${x0.toFixed(0)},${y0.toFixed(0)},${(x1 - x0).toFixed(0)},${(y1 - y0).toFixed(0)}`; if (el._box === key) return; el._box = key; const a = el.style; a.transform = `translate(${x0.toFixed(0)}px, ${y0.toFixed(0)}px)`; a.width = `${(x1 - x0).toFixed(0)}px`; a.height = `${(y1 - y0).toFixed(0)}px`; }); }
+    if (SV.items) { const show = svW > 0.5 && !FLY && !DK.dive; if (SV.box.style.visibility !== (show ? 'visible' : 'hidden')) SV.box.style.visibility = show ? 'visible' : 'hidden'; if (show) SV.items.forEach((it, i) => placeHit(SV.links[i], it, SV.lifts[i] * 0.28, C.vp)); }
     if (MO && MO.layer) { const k = MO.e * MO.e * (3 - 2 * MO.e);
       const o = FILM * STRIDE, X = cur[o], Y = cur[o + 1], Z = cur[o + 2], qx = cur[o + 4], qy = cur[o + 5], qz = cur[o + 6], qw = cur[o + 7], w = cur[o + 8] / 2, h = cur[o + 9] / 2, dz = cur[o + 10] / 2;
       const rot = (u, v, z) => { const tx = 2 * (qy * z - qz * v), ty = 2 * (qz * u - qx * z), tz = 2 * (qx * v - qy * u); return [u + qw * tx + (qy * tz - qz * ty), v + qw * ty + (qz * tx - qx * tz), z + qw * tz + (qx * ty - qy * tx)]; };

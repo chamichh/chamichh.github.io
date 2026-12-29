@@ -399,7 +399,11 @@ export function makePoses(print, layout) {
     const fAt = Object.fromEntries(Array.from({ length: FSN }, (_, k) => [o.length + k, FS0 + k])), pile = (k, on) => ({ p: [inTop[0] + (rnd(k + 50, 1) - 0.5) * 0.5, inTop[1] + (rnd(k + 50, 2) - 0.5) * 0.5, inTop[2] + k * 0.016], r: [0, 0, (rnd(k + 50, 3) - 0.5) * 1.4], d: on ? [0.92, 1.3, 0.012] : [0, 0, 0], t: 1, uv: print.docs[k % 19].uv });
     const extra = (mode) => Array.from({ length: FSN }, (_, k) => (mode === 'flow' ? flowSheet('sort', k) : pile(k, mode === 'pile')));
     const cutA = o.findIndex((s) => s.p[0] > 0), only = (name, a, b, mode) => scene(name, [...o.map((s, k) => (k >= a && k < b ? s : { ...s, d: [0, 0, 0] })), ...extra(mode)], fAt);
-    scene('offer', [...o, ...extra('pile')], fAt); only('sort', 0, cutA, 'flow'); only('train', cutA, cutC, 'none'); only('web', cutC, o.length, 'none'); all.offerTags = [[A[0], A[1] - 1.7, 1.2], [B[0], B[1] + 2.4, 0.75], [C[0], C[1] - 2.1, 0.2]].map((p) => ({ p })); }
+    scene('offer', [...o, ...extra('pile')], fAt); only('sort', 0, cutA, 'flow'); only('train', cutA, cutC, 'none'); only('web', cutC, o.length, 'none'); all.offerTags = [[A[0], A[1] - 1.7, 1.2], [B[0], B[1] + 2.4, 0.75], [C[0], C[1] - 2.1, 0.2]].map((p) => ({ p }));
+    // Round 20: each of the three is a link into its own scene: its footprint, how tall it stands, the key it opens, its section and its label.
+    // The website's box has an empty corner (the phone is low, the lid is tall), so it lies under the other two where they meet.
+    all.offerItems = [{ c: [A[0] + 0.1, A[1] - 0.65], h: [4.15, 2.2], z: 2.9, key: 'sort', to: 'systems', tag: 0 }, { c: [B[0], B[1] - 0.25], h: [3.25, 3.15], z: 4.1, key: 'train', to: 'training', tag: 1 },
+      { c: [C[0] + 0.15, C[1] + 0.2], h: [3.4, 2.45], z: 2.9, key: 'web', to: 'websites', tag: 2, low: 1 }]; }
 
   // Round 15: mentoring, from idea to a prototype in two months. A hand-drawn sketch, a two-month calendar whose weeks fill one by one, and the same app working on a phone.
   { const M = [10.5, -0.6], o = [], at = {}, add = (x, y, z, d, e = {}) => o.push({ p: [M[0] + x, M[1] + y, z], d, ...e }), MF = 430;
