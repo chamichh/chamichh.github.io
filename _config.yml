@@ -1,2 +1,10 @@
 redirect_from:
   - /
+exclude:
+  - tests
+  - docs
+  - handoff.md
+  - gotcha.md
+  - CLAUDE.md
+  - notes
+  - node_modules

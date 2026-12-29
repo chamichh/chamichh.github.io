@@ -1,0 +1,14 @@
+node_modules/
+.playwright-mcp/
+.DS_Store
+
+# This repo is PUBLIC (and GitHub Pages serves it). Working docs, session state,
+# mockups and private notes live in the private workspace one level up (../),
+# never here. These rules are a safety net if something lands here by mistake.
+.superpowers
+/handoff.md
+/gotcha.md
+/CLAUDE.md
+/docs/superpowers/
+/notes/
+*.private.*

@@ -1,1562 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
-
-  <!-- Primary Meta Tags -->
-  <title>Aleksis Kālis — AI Solutions Ambassador & Automation Engineer | Kaliz.ai</title>
-  <meta name="description" content="AI Solutions Ambassador & Automation Engineer. 4 000+ hours building AI automations for government and private-sector clients. Custom AI tools, workflow automation & training.">
-  <link rel="canonical" href="https://www.kaliz.ai/">
-  <meta name="keywords" content="Aleksis Kālis, AI Solutions, Automation Engineer, n8n, AI Automation, Custom AI Tools, Workflow Optimization, Latvia, Kaliz.ai">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Aleksis Kālis — AI Solutions Ambassador & Automation Engineer">
-  <meta property="og:description" content="4 000+ hours building AI automations. Custom AI tools, workflow automation & hands-on training for businesses ready to scale with AI.">
-  <meta property="og:image" content="https://www.kaliz.ai/assets/img/hero-bg.JPEG">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://www.kaliz.ai">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Kaliz.ai">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Aleksis Kālis — AI Solutions Ambassador & Automation Engineer">
-  <meta name="twitter:description" content="4 000+ hours building AI automations. Custom AI tools, workflow automation & hands-on training for businesses ready to scale with AI.">
-  <meta name="twitter:image" content="https://www.kaliz.ai/assets/img/hero-bg.JPEG">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.ico" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-  <!-- Swiper CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Custom CSS -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Aleksis Kālis",
-    "url": "https://www.kaliz.ai",
-    "jobTitle": "AI Solutions Ambassador & Automation Engineer",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Kaliz.ai",
-      "url": "https://www.kaliz.ai"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Rīga",
-      "addressCountry": "LV"
-    },
-    "sameAs": [
-      "https://www.linkedin.com/in/aleksis-kalis/"
-    ],
-    "knowsAbout": ["AI Automation", "n8n", "Workflow Optimization", "AI Training", "Custom AI Tools"]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Kaliz.ai",
-    "url": "https://www.kaliz.ai",
-    "description": "AI automation solutions, custom AI tools, workflow optimization & hands-on AI training for businesses.",
-    "founder": {
-      "@type": "Person",
-      "name": "Aleksis Kālis"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Rīga",
-      "addressCountry": "LV"
-    },
-    "areaServed": "Europe",
-    "serviceType": ["AI Consulting", "AI Automation", "AI Training", "Workflow Optimization"]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleksis Kālis, AI and software for companies and institutions</title>
+<meta name="description" content="Internal systems, AI automation and websites for companies and institutions. Built for the Supreme Court of Latvia and the Central Election Commission.">
+<meta name="theme-color" content="#1f35e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f35e8'/%3E%3Cpath d='M9 6h14v20H9z' fill='%23fff'/%3E%3Cpath d='M12 14h8v4h-8z' fill='%231f35e8'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://www.kaliz.ai/">
+<link rel="alternate" hreflang="en" href="https://www.kaliz.ai/">
+<link rel="alternate" hreflang="lv" href="https://www.kaliz.ai/?lang=lv">
+<link rel="alternate" hreflang="x-default" href="https://www.kaliz.ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.kaliz.ai/">
+<meta property="og:title" content="Aleksis Kālis, AI and software for companies and institutions">
+<meta property="og:description" content="Internal systems, AI automation and websites. Built for the Supreme Court of Latvia and the Central Election Commission.">
+<meta property="og:image" content="https://www.kaliz.ai/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // English by default; ?lang=lv shows the page and everything printed on the papers in Latvian.
+  if (new URLSearchParams(location.search).get('lang') === 'lv') { document.documentElement.lang = 'lv'; document.querySelector('link[rel=canonical]').href = 'https://www.kaliz.ai/?lang=lv'; document.documentElement.classList.add('wait'); setTimeout(() => document.documentElement.classList.remove('wait'), 3000); }
+</script>
+<link rel="preload" href="assets/fonts/mona-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>#desk, .tags { display: none; }</style></noscript>
 </head>
-
 <body>
+<a class="skip" href="#work" data-t="skip">Skip to the work</a>
+<canvas id="desk" aria-hidden="true"></canvas>
+<video id="film" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
+  <source src="assets/img/hero-1280.mp4" type="video/mp4" media="(max-width: 899px)">
+  <source src="assets/img/hero-1920.mp4" type="video/mp4">
+</video>
+<div class="tags" aria-hidden="true"></div>
 
-  <!-- Preloader -->
-  <div class="preloader" id="preloader">
-    <div class="preloader-spinner"></div>
+<header class="nav" data-tone="blue">
+  <a class="mark" href="#top">Aleksis Kālis</a>
+  <nav aria-label="Sections" data-ta="aria-label:nav.label"><a href="#work" data-t="nav.work">Work</a><a href="#services" data-t="nav.services">Services</a><a href="#about" data-t="nav.about">About</a><a href="#start" data-t="nav.start">How we start</a></nav>
+  <div class="act"><a href="?lang=lv" hreflang="lv" lang="lv" data-lang>Latviešu</a><a class="book" href="mailto:aleksis@kaliz.ai?subject=Call%20request" data-booking data-t="book">Book a call</a></div>
+</header>
+
+<main id="top">
+  <section class="blue hero" data-tone="blue" data-key="hero" data-at="top">
+    <div class="hero-text over">
+      <h1 data-t="hero.h">AI and software Latvia’s highest institutions rely on.</h1>
+      <p class="lead" data-t="hero.lead">Latvia’s Supreme Court works in my system every day, and the country gets its election results from cvk.lv, which I made for the Central Election Commission. For a timber warehouse I built an AI assistant that answers customers on WhatsApp, even at night. In your company, I would start with the work that takes your team the most time.</p>
+      <div class="cta"><a class="btn" href="mailto:aleksis@kaliz.ai?subject=Call%20request" data-booking data-t="book">Book a call</a><p class="note" data-t="call.note">30 minutes in English or Latvian, free and with no obligation. I reply within one working day.</p><a class="cue" href="#needs" data-t="cue">Scroll</a></div>
+    </div>
+    <div class="hero-film" aria-hidden="true"></div>
+  </section>
+  <img class="still" src="assets/img/hero-poster.webp" width="2752" height="1520" alt="Aleksis Kālis teaching a hands-on AI automation course." data-ta="alt:hero.media" loading="lazy">
+
+  <div class="blue" data-tone="blue">
+    <section class="step tools needs" id="needs" data-key="mess"><div class="over">
+      <h2 data-t="need.h">Does any of this sound familiar?</h2>
+      <ul class="tool-list">
+        <li><a href="#work"><h3 data-t="need.1">Everything important sits in Excel.</h3><p data-t="need.1p">At the Supreme Court, one system replaced about sixty separate tables.</p></a></li>
+        <li><a href="#anon"><h3 data-t="need.2">Our documents are too sensitive for AI.</h3><p data-t="need.2p">The court’s anonymiser runs on the court’s own server. No document leaves it.</p></a></li>
+        <li><a href="#sales"><h3 data-t="need.3">Customers wait too long for a price.</h3><p data-t="need.3p">A timber warehouse sends priced quotes within minutes, at any hour.</p></a></li>
+        <li><a href="#cvk"><h3 data-t="need.4">Our website lets the company down.</h3><p data-t="need.4p">I designed and built cvk.lv, the website of Latvia’s Central Election Commission.</p></a></li>
+        <li><a href="#services"><h3 data-t="need.5">Everyone talks about AI, nobody uses it.</h3><p data-t="need.5p">More than 300 people have attended my hands-on lectures.</p></a></li>
+      </ul><i class="needkey" data-key="mess2" aria-hidden="true"></i>
+    </div></section>
   </div>
 
-  <!-- Gradient Mesh Blobs -->
-  <div class="blob-container" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+  <div class="court" id="work" data-tone="court">
+    <section class="step tall" data-key="system"><div class="hold over">
+      <h2 class="giant" data-t="court.h">The Supreme Court’s daily platform</h2>
+      <p class="big" data-t="court.st">Cases, deadlines, documents and statistics now live in one internal system with nine tools and a single sign-in. About 100 court staff use it every day. I built it on my own.</p>
+      <p class="fact" data-t="court.role">AI Project Manager at the Supreme Court of Latvia. What the screen shows is illustrative.</p>
+    </div></section>
+    <section class="step" data-key="tables"><div class="hold over">
+      <h3 data-t="cases.s1">First I had to understand the court.</h3>
+      <p class="big" data-t="cases.p1">I knew little about court procedure, and senators kept about sixty Excel tables, each in their own way. Before I built anything, I worked out how a case moves, how its deadlines are counted and who may see it.</p>
+    </div></section>
+    <section class="step reg" data-key="register" data-at="top"><i class="key2" data-key="urgent" data-at="top" aria-hidden="true"></i><div class="hold over">
+      <h3 data-t="cases.s4">One register instead of the tables.</h3>
+      <p class="big" data-t="cases.p4">The system counts the deadlines and puts the most urgent cases first. Everyone sees only what they may, and every change is logged.</p>
+    </div></section>
+    <section class="step" data-key="used"><div class="hold over">
+      <h3 data-t="cases.s6">In use in all three Senate departments.</h3>
+      <p class="big" data-t="cases.story">Asked about the most important changes in the court’s work, the Chief Justice named bringing in AI tools first (<a href="https://www.lsm.lv/raksts/zinas/latvija/14.04.2025-augstakas-tiesas-priekssedetaja-amatam-uz-otro-terminu-virza-strupisu.a595147/" target="_blank" rel="noopener">LSM, 14 April 2025</a>).</p>
+      <div class="yours"><h4 data-t="yours">In your company</h4><p data-t="cases.you">Orders, projects or contracts spread over several people’s Excel files are the same problem on a smaller scale. With you, too, I would start with how the work is really done.</p></div>
+    </div></section>
   </div>
 
-  <!-- Navigation -->
-  <nav class="nav" id="navbar">
-    <div class="nav-inner">
-      <a href="#hero">
-        <img src="assets/img/Kaliz-logo2.png" alt="Kaliz.ai" class="nav-logo">
-      </a>
-      <ul class="nav-links">
-        <li><a href="#about" class="active">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#testimonials">Testimonials</a></li>
-        <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  <div class="ink" id="anon" data-tone="ink">
+    <section class="step tall" data-key="leak"><div class="hold over">
+      <h2 class="giant" data-t="anon.h">Where does your document go?</h2>
+      <p class="big" data-t="anon.p">Many tools can black out a name. But paste a ruling into a public AI tool, and the whole text goes to someone else’s server, names included.</p>
+    </div></section>
+    <section class="step" data-key="vault"><div class="hold over">
+      <h3 data-t="anon.s2">Here it stays on the court’s server.</h3>
+      <p class="big" data-t="anon.p2">The anonymiser runs locally. No document is sent over the internet or to an outside AI service.</p>
+    </div></section>
+    <section class="step" data-key="cover"><div class="hold over">
+      <h3 data-t="anon.s3">One missed name is a leak too.</h3>
+      <p class="big" data-t="anon.p3">So the anonymiser finds every form of a name: Daniel Hughes, Mr Hughes, D. Hughes. The Word formatting stays as it was.</p>
+    </div></section>
+    <section class="step" data-key="done"><div class="hold over">
+      <p class="num" data-t="anon.num">~98%</p>
+      <p class="big" data-t="anon.fact">of names the tool finds and anonymises on its own, on the first pass. A person marks the rest by hand in the same tool. It takes twenty files at once.</p>
+      <div class="yours"><h4 data-t="yours">In your company</h4><p data-t="anon.you">If contracts, staff files or client data must not leave the company, the tool can run on your own server.</p></div>
+    </div></section>
+  </div>
+
+  <div class="green" id="sales" data-tone="green">
+    <section class="step tall" data-key="yard"><div class="hold over">
+      <h2 class="giant" data-t="yard.h">A timber warehouse</h2>
+      <p class="big" data-t="yard.p">A different kind of work. For a timber warehouse I built an AI assistant that answers customers on WhatsApp about products, prices and delivery, even after closing time. Unusual orders it passes to a salesperson.</p>
+      <p class="fact" data-t="yard.f">A private company in Latvia, 2026.</p>
+    </div></section>
+  </div>
+  <div class="night" data-tone="night">
+    <section class="step" data-key="count"><div class="hold over">
+      <h3 data-t="sales.s2">First it checks the stock.</h3>
+      <p class="big" data-t="sales.p2">The assistant is connected straight to the warehouse system. Before it answers, it sees what is in stock right now, so it never promises boards that are not there.</p>
+      <div class="chat"><p class="me" data-t="chat.1">Do you have decking boards 45 × 145, 4.2 m? I need 60. <time>23:47</time></p><p class="bot" data-t="chat.2">Yes, 214 in stock. <time>23:47</time></p></div>
+    </div></section>
+    <section class="step" data-key="quoted"><div class="hold over">
+      <h3 data-t="sales.s4">Then it prepares a quote.</h3>
+      <p class="big" data-t="sales.p4">It takes the prices from the same warehouse system, for exactly this size and quantity, delivery included. The customer gets a PDF and can accept it straight away.</p>
+      <div class="chat"><p class="bot" data-t="chat.3">60 × €9.40 is €564.00. Delivery to Rīga is €40.00, so €604.00 in total incl. VAT. <time>23:47</time></p><p class="bot" data-t="chat.4">Quote 1247.pdf <time>23:48</time></p></div>
+      <p class="note" data-t="sales.cap">Illustrative conversation, stock and prices. The boards are drawn to scale, and their numbers match the conversation.</p>
+    </div></section>
+  </div>
+  <div class="dawn" data-tone="dawn">
+    <section class="step" data-key="cut" data-at="top-s"><div class="hold over">
+      <h3 data-t="sales.s5">Unusual orders go to a person.</h3>
+      <p class="big" data-t="sales.p5">The assistant hands the conversation to a salesperson, who picks it up in the morning.</p>
+      <div class="chat"><p class="me" data-t="chat.5">Could you cut 20 of them to 3.1 m and paint them grey? <time>23:51</time></p><p class="bot" data-t="chat.6">That is a custom order, so I have passed it to Emma in sales. <time>23:51</time></p><p class="person" data-t="chat.7">Good morning! Yes, we can. I have added the cutting and painting to your quote. <time>08:14</time></p></div>
+      <div class="yours"><h4 data-t="yours">In your company</h4><p data-t="sales.you">If customers ask about price, stock or delivery every day, an assistant can take the routine questions. Your people keep the orders that need their experience.</p></div>
+    </div></section>
+  </div>
+
+  <div class="red" id="cvk" data-tone="red">
+    <section class="step tall" data-key="seats"><div class="hold over">
+      <h2 class="giant">cvk.lv</h2>
+      <p class="big" data-t="cvk.st">The new website of Latvia’s Central Election Commission, where the results of the national parliamentary elections are published. I designed and built it from start to finish.</p>
+      <p class="fact" data-t="cvk.org">This is where Latvia finds out how the hundred seats in its parliament are filled. Every figure has to be exact the moment it goes up, because on election night the whole country sees any mistake.</p>
+    </div></section>
+    <section class="step" data-key="date"><div class="hold over">
+      <h3 data-t="cvk.s2">An election date cannot be moved.</h3>
+      <p class="big" data-t="cvk.p2">The new site had to be live before the parliamentary elections of 3 October 2026. Time was short, but on election night the site had to work without a hitch. And it did.</p>
+    </div></section>
+    <section class="step" data-key="gates"><div class="hold over">
+      <h3 data-t="cvk.s3">It passed several security audits.</h3>
+      <p class="big" data-t="cvk.p3">State regulators set very strict security requirements for a site that publishes election results. I built it to meet them, took it through the audits and had it live before election day.</p>
+    </div></section>
+    <section class="site" data-key="site"><div class="over site-in">
+      <figure class="window"><picture><source media="(max-width: 600px)" srcset="assets/img/cvk-phone.webp" width="1170" height="2340"><img class="page" src="assets/img/cvk-scroll.webp" width="2880" height="4228" alt="The cvk.lv home page." data-ta="alt:cvk.alt" loading="lazy"></picture><img class="bar" src="assets/img/cvk-bar.webp" width="2880" height="182" alt="" aria-hidden="true" loading="lazy"></figure>
+      <div class="site-text"><p class="big" data-t="cvk.std">It meets the state’s requirements for security and accessibility.</p><div><p data-t="cvk.more">Election results, decisions and news that any voter can find, on a phone or a large screen.</p><p><a class="link" href="https://www.cvk.lv" target="_blank" rel="noopener" data-t="cvk.visit">Visit cvk.lv</a></p><div class="yours"><h4 data-t="yours">In your company</h4><p data-t="cvk.you">When your customers, auditors or a regulator ask about security, you will have answers. I plan access, logging and checks from the first day.</p></div></div></div>
+    </div></section>
+  </div>
+
+  <div class="sun" id="services" data-tone="sun">
+    <section class="step tall" data-key="offer"><div class="hold over">
+      <h2 class="giant" data-t="svc.h">How I can help</h2>
+      <p class="big" data-t="svc.lead">Three services. You can start with any one of them.</p>
+    </div></section>
+    <section class="step" data-key="sort"><div class="hold over">
+      <h3 class="giant" data-t="svc.1">Systems</h3>
+      <p class="big" data-t="svc.1p">Internal tools and AI automation that take over the repetitive work. I test them before they go live and watch over them after. Where a decision matters, a person makes it.</p>
+      <p class="fact" data-t="svc.1q">More than 50 automations delivered</p>
+    </div></section>
+    <section class="step" data-key="train"><div class="hold over">
+      <h3 class="giant" data-t="svc.2">Training</h3>
+      <p class="big" data-t="svc.2p">Hands-on AI training for your team, from beginners to advanced, with examples from your own industry.</p>
+      <p class="fact" data-t="svc.2q">More than 300 people have attended my lectures</p>
+    </div></section>
+    <section class="step" data-key="said"><div class="hold over">
+      <blockquote><p class="q" data-t="voices.big">“The best course I’ve participated in so far.”</p><p class="who" data-t="voices.1w"><b>Elīna</b> Project Manager, Boards You</p></blockquote>
+      <blockquote class="yours"><p data-t="voices.2">“It’s understandable and useful even for beginners. It encourages thinking and looking for solutions to complete everyday tasks much faster and more productively.”</p><p class="who" data-t="voices.2w"><b>Līga</b> Administrator and Head of Management, Ozolkalns</p></blockquote>
+      <blockquote class="yours"><p data-t="voices.3">“The AI course was useful and managed to engage participants of different levels in working with artificial intelligence.”</p><p class="who" data-t="voices.3w"><b>Jānis</b> Owner, Kārļamuiža</p></blockquote>
+    </div></section>
+    <section class="step" id="mentor" data-key="mentor"><div class="hold over">
+      <h3 data-t="mentor.h">From idea to prototype</h3>
+      <p class="big" data-t="mentor.p">I mentored at the State Administration School of Latvia from 2024 until 2026, when I turned to my own company. More recently I mentored teams in a Riga TechGirls project and helped them get from an idea to a working prototype in two months.</p>
+    </div></section>
+    <section class="step" data-key="web"><div class="hold over">
+      <h3 class="giant" data-t="svc.3">Websites</h3>
+      <p class="big" data-t="svc.3p">Websites that explain clearly what you do and are secure and accessible.</p>
+      <p class="fact" data-t="svc.3q">For example, <a href="https://www.cvk.lv" target="_blank" rel="noopener">cvk.lv</a></p>
+    </div></section>
+  </div>
+
+  <div class="court" id="about" data-tone="court">
+    <section class="step tall" data-key="me"><div class="hold over">
+      <h2 data-t="about.h">I learn your field before I build for it.</h2>
+      <p class="big" data-t="about.p">At the Supreme Court I had to learn a field I knew little about, and learn it well enough for judges to work with the result every day. I work the same way with every client. My degree is in IT engineering with a focus on cybersecurity, so I start with who may see the data and what gets logged.</p>
+      <blockquote class="yours"><p data-t="voices.4">“Aleksis is very proficient in current technologies, adapts quickly, and performs efficiently in dynamically changing environments.”</p><p class="who" data-t="voices.4w"><b>Juris</b> Chief Growth Officer, HyperScan</p></blockquote>
+    </div></section>
+    <section class="step tools" id="places" data-key="plates"><div class="over">
+      <h2 data-t="xp.h">Institutions I work with</h2>
+      <ul class="tool-list" data-pick="plates">
+        <li><h3 data-t="xp.1o">Supreme Court of Latvia</h3><p data-t="xp.1r">I lead its AI projects.</p></li>
+        <li><h3 data-t="xp.2o">Central Election Commission of Latvia</h3><p data-t="xp.2r">I advise on AI and automation and built cvk.lv.</p></li>
+        <li><h3 data-t="xp.3o">Vidzeme University of Applied Sciences</h3><p data-t="xp.3r">I am a guest lecturer in AI and computer vision.</p></li>
+        <li><h3 data-t="xp.4o">State Administration School of Latvia</h3><p data-t="xp.4r">From 2024 to 2026 I was an AI mentor for digital transformation.</p></li>
       </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-        <i class="bi bi-list"></i>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
-      <i class="bi bi-x-lg"></i>
-    </button>
-    <a href="#about" class="mobile-link">About</a>
-    <a href="#experience" class="mobile-link">Experience</a>
-    <a href="#services" class="mobile-link">Services</a>
-    <a href="#testimonials" class="mobile-link">Testimonials</a>
-    <a href="#contact" class="mobile-link nav-cta" style="font-size: 1rem; padding: 0.75rem 2rem; margin-top: 1rem;">Get in Touch</a>
+    </div></section>
   </div>
 
-  <main>
-
-    <!-- ==================== HERO ==================== -->
-    <section class="hero section" id="hero">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-badge reveal">
-            <span class="pulse"></span>
-            Available for projects
-          </div>
-          <h1 class="hero-name reveal reveal-delay-1">
-            Aleksis<br><span class="gradient-text">Kālis</span>
-          </h1>
-          <p class="hero-roles reveal reveal-delay-2">
-            <span class="typed" data-typed-items="AI Specialist & Automation Consultant, AI Project Manager — Supreme Court, Founder of Kaliz.ai, Guest Lecturer — AI & Computer Vision" data-typed-mobile="AI & Automation Consultant, AI Project Manager, Founder of Kaliz.ai, Guest Lecturer — AI & CV"></span>
-          </p>
-          <div class="hero-actions reveal reveal-delay-3">
-            <button onclick="openChatWithBooking()" class="btn-primary-gradient">
-              <i class="bi bi-calendar-check"></i> Book a Meeting
-            </button>
-            <a href="#contact" class="btn-outline">
-              <i class="bi bi-arrow-right"></i> Get in Touch
-            </a>
-            <a href="#experience" class="btn-outline">
-              <i class="bi bi-briefcase"></i> View Experience
-            </a>
-          </div>
-          <div class="hero-social reveal reveal-delay-4">
-            <a href="https://www.linkedin.com/in/aleksis-kalis/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <i class="bi bi-linkedin"></i>
-            </a>
-            <a href="mailto:aleksis@kaliz.ai" aria-label="Email">
-              <i class="bi bi-envelope"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="hero-scroll-indicator" aria-hidden="true">
-        <span>Scroll</span>
-        <div class="scroll-line"></div>
-      </div>
-    </section>
-
-    <!-- ==================== ABOUT ==================== -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div>
-            <span class="section-label reveal">Who I Am</span>
-            <h2 class="section-title reveal reveal-delay-1">
-              AI consultant who<br><span class="gradient-text">builds and ships</span>
-            </h2>
-            <p class="about-text reveal reveal-delay-2">
-              I build <strong>automated workflows</strong>, custom AI tools, internal platforms, and training programmes. Working across <strong>government institutions</strong> — the Supreme Court, Central Election Commission — and private-sector clients through my consultancy <span class="highlight">Kaliz.ai</span>.
-            </p>
-            <br>
-            <p class="about-text reveal reveal-delay-3">
-              I combine strong <strong>technical execution</strong> with business thinking and clear communication, operating comfortably from early-stage ideation through to delivery and stakeholder buy-in. Cybersecurity background keeps me <span class="highlight">security-minded by default</span>.
-            </p>
-            <div class="gradient-line reveal reveal-delay-4"></div>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-card reveal reveal-delay-1">
-              <div class="stat-number"><span class="counter" data-target="300">0</span><span class="stat-suffix">+</span></div>
-              <div class="stat-label">Lecture Attendees</div>
-            </div>
-            <div class="stat-card reveal reveal-delay-2">
-              <div class="stat-number"><span class="counter" data-target="50">0</span><span class="stat-suffix">+</span></div>
-              <div class="stat-label">Automations Delivered</div>
-            </div>
-            <div class="stat-card reveal reveal-delay-3">
-              <div class="stat-number"><span class="counter" data-target="4000">0</span><span class="stat-suffix">+</span></div>
-              <div class="stat-label">Hours spent on building</div>
-            </div>
-            <div class="stat-card reveal reveal-delay-4">
-              <div class="stat-number"><span class="counter" data-target="70">0</span><span class="stat-suffix">%</span></div>
-              <div class="stat-label">Avg. Manual Work Saved</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== EXPERIENCE ==================== -->
-    <section class="section" id="experience">
-      <div class="container">
-        <span class="section-label reveal">Career Path</span>
-        <h2 class="section-title reveal reveal-delay-1">
-          Where I've <span class="gradient-text">made impact</span>
-        </h2>
-        <p class="section-description reveal reveal-delay-2">From cybersecurity to AI consulting — building solutions across government and private sector.</p>
-      </div>
-
-      <div class="exp-track">
-        <!-- Animated vertical spine -->
-        <div class="exp-spine" aria-hidden="true">
-          <div class="exp-spine-glow"></div>
-        </div>
-
-        <!-- Card 1 — LEFT (featured) -->
-        <div class="exp-row exp-left reveal">
-          <div class="exp-card exp-featured" data-exp-id="cec">
-            <div class="exp-expand-hint"><i class="bi bi-plus-lg"></i></div>
-            <div class="exp-badge exp-badge-gov"><i class="bi bi-bank"></i> Government</div>
-            <div class="exp-date">Feb 2026 — Present</div>
-            <h3 class="exp-role">AI & Automation Consultant</h3>
-            <div class="exp-org">Central Election Commission of Latvia</div>
-            <ul class="exp-details">
-              <li>Advising on AI adoption for national election infrastructure</li>
-              <li>Architecting a private ChatGPT instance on MS Azure</li>
-              <li>Running hands-on training across departments</li>
-            </ul>
-            <div class="exp-tags">
-              <span>Azure</span><span>AI Strategy</span><span>Training</span>
-            </div>
-            <div class="exp-detail">
-              <div class="exp-detail-inner">
-                <div class="exp-detail-content">
-                  <p class="exp-detail-desc">Advising on AI adoption and process automation for national election infrastructure. Building agentic AI solutions using rapid prototyping and AI-assisted development to automate internal processes.</p>
-                  <div class="exp-detail-label"><i class="bi bi-lightning-charge"></i> Key achievements</div>
-                  <div class="exp-achievement">Architecting a private ChatGPT instance on MS Azure for secure handling of sensitive institutional data</div>
-                  <div class="exp-achievement">Building agentic AI solutions to automate internal commission processes using rapid prototyping</div>
-                  <div class="exp-achievement">Consulting staff on effective AI use and running hands-on training sessions across departments</div>
-                  <div class="exp-achievement">Redesigning the commission's public website for improved accessibility</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="exp-node" aria-hidden="true">
-            <div class="exp-node-ring"></div>
-          </div>
-          <div class="exp-spacer"></div>
-        </div>
-
-        <!-- Card 2 — RIGHT -->
-        <div class="exp-row exp-right reveal">
-          <div class="exp-spacer"></div>
-          <div class="exp-node" aria-hidden="true">
-            <div class="exp-node-ring"></div>
-          </div>
-          <div class="exp-card" data-exp-id="vidzeme">
-            <div class="exp-expand-hint"><i class="bi bi-plus-lg"></i></div>
-            <div class="exp-badge exp-badge-edu"><i class="bi bi-mortarboard"></i> Education</div>
-            <div class="exp-date">Feb 2026 — Present</div>
-            <h3 class="exp-role">Guest Lecturer — AI & Computer Vision</h3>
-            <div class="exp-org">Vidzeme University of Applied Sciences</div>
-            <ul class="exp-details">
-              <li>Teaching practical AI and computer vision to IT engineering students</li>
-            </ul>
-            <div class="exp-tags">
-              <span>Computer Vision</span><span>AI</span><span>Teaching</span>
-            </div>
-            <div class="exp-detail">
-              <div class="exp-detail-inner">
-                <div class="exp-detail-content">
-                  <p class="exp-detail-desc">Teaching practical AI and computer vision to IT engineering students — bridging academic theory with real-world production AI experience from government and private sector projects.</p>
-                  <div class="exp-detail-label"><i class="bi bi-lightning-charge"></i> Key achievements</div>
-                  <div class="exp-achievement">Delivering hands-on lectures on AI tools, workflows, and computer vision techniques</div>
-                  <div class="exp-achievement">Teaching students to leverage AI coding assistants like Copilot and Cursor for accelerated development</div>
-                  <div class="exp-achievement">Bringing real-world case studies from Supreme Court and Central Election Commission projects into the classroom</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3 — LEFT (featured) -->
-        <div class="exp-row exp-left reveal">
-          <div class="exp-card exp-featured" data-exp-id="court">
-            <div class="exp-expand-hint"><i class="bi bi-plus-lg"></i></div>
-            <div class="exp-badge exp-badge-gov"><i class="bi bi-bank"></i> Government</div>
-            <div class="exp-date">Mar 2025 — Present</div>
-            <h3 class="exp-role">AI Project Manager</h3>
-            <div class="exp-org">Supreme Court of the Republic of Latvia</div>
-            <ul class="exp-details">
-              <li>Managing a team building AI tools for judges, senators, and court staff</li>
-              <li>Implementing latest AI technologies to reduce manual workload</li>
-              <li>Building custom solutions tailored to individual team needs</li>
-            </ul>
-            <div class="exp-tags">
-              <span>Leadership</span><span>Automation</span><span>n8n</span>
-            </div>
-            <div class="exp-detail">
-              <div class="exp-detail-inner">
-                <div class="exp-detail-content">
-                  <p class="exp-detail-desc">Leading AI transformation at Latvia's highest court — from a major RAG-based semantic search procurement to production automations that serve judges, senators, and court staff daily.</p>
-                  <div class="exp-detail-label"><i class="bi bi-lightning-charge"></i> Key achievements</div>
-                  <div class="exp-achievement">Leading a major public procurement for a RAG-based semantic search engine over 50,000+ sensitive court decisions — coordinating a developer team and defining ML foundations</div>
-                  <div class="exp-achievement">Building production AI automations with proper LLMOps — evaluation pipelines, output validation, monitoring, cost control, and lifecycle management</div>
-                  <div class="exp-achievement">Proposed a case time-tracking system that the Chief Justice mentioned on national television as a potential rollout across the entire court system</div>
-                  <div class="exp-achievement">Designing AI-agent + human workflows for judges and court staff, delivering hands-on training and tailored solutions</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="exp-node" aria-hidden="true">
-            <div class="exp-node-ring"></div>
-          </div>
-          <div class="exp-spacer"></div>
-        </div>
-
-        <!-- Card 4 — RIGHT (featured — Founder) -->
-        <div class="exp-row exp-right reveal">
-          <div class="exp-spacer"></div>
-          <div class="exp-node" aria-hidden="true">
-            <div class="exp-node-ring"></div>
-          </div>
-          <div class="exp-card exp-featured exp-founder" data-exp-id="kaliz">
-            <div class="exp-expand-hint"><i class="bi bi-plus-lg"></i></div>
-            <div class="exp-badge exp-badge-startup"><i class="bi bi-rocket-takeoff"></i> Founder</div>
-            <div class="exp-date">Oct 2024 — Present</div>
-            <h3 class="exp-role">Kaliz.ai</h3>
-            <div class="exp-org">AI Automation Consultancy</div>
-            <ul class="exp-details">
-              <li>Custom AI solutions, workflow automation, and strategic consulting</li>
-              <li>End-to-end systems with n8n, Make.com, and custom API integrations</li>
-              <li>Rapid prototyping — turning ideas into products fast</li>
-            </ul>
-            <div class="exp-tags">
-              <span>n8n</span><span>Make.com</span><span>APIs</span><span>Vibe-coding</span>
-            </div>
-            <div class="exp-detail">
-              <div class="exp-detail-inner">
-                <div class="exp-detail-content">
-                  <p class="exp-detail-desc">Running an AI consultancy delivering agentic solutions, RAG strategies, workflow automation, and AI-native product development for clients across multiple industries. Leading a small developer team and conducting AI training.</p>
-                  <div class="exp-detail-label"><i class="bi bi-lightning-charge"></i> Key achievements</div>
-                  <div class="exp-achievement">Architecting end-to-end data engineering pipelines with n8n, Make.com, and custom API integrations — from data ingestion through LLM processing to business-facing outputs</div>
-                  <div class="exp-achievement">Rapid prototyping through vibe-coding — turning client ideas into working products fast using AI-first development</div>
-                  <div class="exp-achievement">Conducting AI adoption workshops and ongoing consulting for teams looking to integrate AI into daily operations</div>
-                  <div class="exp-achievement">The full loop of AI adoption — from tech scouting and prototyping through to production deployment and team training</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5 — LEFT -->
-        <div class="exp-row exp-left reveal">
-          <div class="exp-card" data-exp-id="sas">
-            <div class="exp-expand-hint"><i class="bi bi-plus-lg"></i></div>
-            <div class="exp-badge exp-badge-gov"><i class="bi bi-bank"></i> Government</div>
-            <div class="exp-date">Oct 2024 — Present</div>
-            <h3 class="exp-role">AI Mentor — Digital Transformation</h3>
-            <div class="exp-org">State Administration School, Latvia</div>
-            <ul class="exp-details">
-              <li>Guiding government teams from idea generation to working prototype</li>
-              <li>Mentoring on practical AI implementation in public-sector</li>
-            </ul>
-            <div class="exp-tags">
-              <span>Mentorship</span><span>Prototyping</span>
-            </div>
-            <div class="exp-detail">
-              <div class="exp-detail-inner">
-                <div class="exp-detail-content">
-                  <p class="exp-detail-desc">Guiding government project teams through startup-style sprints — from idea generation to working prototype — replicating real startup methodology adapted for introducing AI into large public-sector institutions.</p>
-                  <div class="exp-detail-label"><i class="bi bi-lightning-charge"></i> Key achievements</div>
-                  <div class="exp-achievement">Guiding government teams through structured sprints from idea generation to working AI prototype</div>
-                  <div class="exp-achievement">Scaling learnings across multiple mentor teams — studying what makes top teams achieve faster results</div>
-                  <div class="exp-achievement">Applying startup methodologies to accelerate AI adoption across government departments</div>
-                  <div class="exp-achievement">Convincing institutions naturally resistant to change to trust and adopt AI workflows</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="exp-node" aria-hidden="true">
-            <div class="exp-node-ring"></div>
-          </div>
-          <div class="exp-spacer"></div>
-        </div>
-
-        <!-- Card 6 — RIGHT -->
-        <div class="exp-row exp-right reveal">
-          <div class="exp-spacer"></div>
-          <div class="exp-node" aria-hidden="true">
-            <div class="exp-node-ring"></div>
-          </div>
-          <div class="exp-card" data-exp-id="hyper">
-            <div class="exp-expand-hint"><i class="bi bi-plus-lg"></i></div>
-            <div class="exp-badge exp-badge-private"><i class="bi bi-building"></i> Private Sector</div>
-            <div class="exp-date">Jan 2024 — Dec 2024</div>
-            <h3 class="exp-role">AI Specialist & Technical Sales Engineer</h3>
-            <div class="exp-org">SIA HYPER</div>
-            <ul class="exp-details">
-              <li>Built automated lead generation funnels with n8n — cold emails, database syncs, multi-platform integrations</li>
-              <li>Bridged technical AI capabilities and business needs</li>
-            </ul>
-            <div class="exp-tags">
-              <span>Sales</span><span>Lead Gen</span><span>RPA</span>
-            </div>
-            <div class="exp-detail">
-              <div class="exp-detail-inner">
-                <div class="exp-detail-content">
-                  <p class="exp-detail-desc">Built LLM-powered lead validation pipelines and AI-driven sales automation at a fast-moving startup. Evaluated emerging AI platforms and agent frameworks, while learning growth methodologies from successful startups and investors.</p>
-                  <div class="exp-detail-label"><i class="bi bi-lightning-charge"></i> Key achievements</div>
-                  <div class="exp-achievement">Built LLM-powered lead validation pipelines using n8n — applying prompt engineering, model fine-tuning, and cost optimization for large-context daily runs</div>
-                  <div class="exp-achievement">Tech scouting: evaluated emerging AI platforms and agent frameworks for client use cases</div>
-                  <div class="exp-achievement">Developed RPA solutions and ran business process analysis across sectors</div>
-                  <div class="exp-achievement">Learning growth methodologies from successful startups and investors — applying those patterns to accelerate product-market fit</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== SKILLS / TECH STACK ==================== -->
-    <section class="section" id="skills">
-      <div class="container">
-        <span class="section-label reveal">Tech Stack</span>
-        <h2 class="section-title reveal reveal-delay-1">
-          Tools I <span class="gradient-text">work with daily</span>
-        </h2>
-
-        <div class="stack-bento reveal reveal-delay-2">
-
-          <!-- Row 1: AI & Dev Tools + AI Models + AI Engineering -->
-
-          <!-- AI & Dev Tools -->
-          <div class="stack-cell stack-ai">
-            <div class="stack-cell-bg" aria-hidden="true"></div>
-            <div class="stack-cell-content">
-              <div class="stack-cat"><i class="bi bi-terminal"></i> AI & Dev Tools</div>
-              <div class="stack-items">
-                <div class="stack-chip stack-chip-hero" data-tool="claude-code" tabindex="0">
-                  <i class="bi bi-terminal"></i>
-                  <span>Claude Code</span>
-                  <small>Primary IDE</small>
-                </div>
-                <div class="stack-chip" data-tool="cursor" tabindex="0">
-                  <i class="bi bi-cursor"></i>
-                  <span>Cursor</span>
-                </div>
-                <div class="stack-chip" data-tool="windsurf" tabindex="0">
-                  <i class="bi bi-wind"></i>
-                  <span>Windsurf</span>
-                </div>
-                <div class="stack-chip" data-tool="vscode" tabindex="0">
-                  <i class="bi bi-code-square"></i>
-                  <span>VS Code</span>
-                </div>
-                <div class="stack-chip" data-tool="lovable" tabindex="0">
-                  <i class="bi bi-heart"></i>
-                  <span>Lovable</span>
-                </div>
-                <div class="stack-chip" data-tool="git" tabindex="0">
-                  <i class="bi bi-git"></i>
-                  <span>Git & GitHub</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- AI Models -->
-          <div class="stack-cell stack-models">
-            <div class="stack-cell-bg" aria-hidden="true"></div>
-            <div class="stack-cell-content">
-              <div class="stack-cat"><i class="bi bi-stars"></i> AI Models</div>
-              <div class="stack-items">
-                <div class="stack-chip" data-tool="chatgpt" tabindex="0">
-                  <i class="bi bi-chat-dots"></i>
-                  <span>ChatGPT</span>
-                </div>
-                <div class="stack-chip" data-tool="anthropic" tabindex="0">
-                  <i class="bi bi-cpu"></i>
-                  <span>Anthropic</span>
-                </div>
-                <div class="stack-chip" data-tool="gemini" tabindex="0">
-                  <i class="bi bi-stars"></i>
-                  <span>Gemini</span>
-                </div>
-                <div class="stack-chip" data-tool="perplexity" tabindex="0">
-                  <i class="bi bi-search"></i>
-                  <span>Perplexity</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- AI Engineering -->
-          <div class="stack-cell stack-aieng">
-            <div class="stack-cell-bg" aria-hidden="true"></div>
-            <div class="stack-cell-content">
-              <div class="stack-cat"><i class="bi bi-cpu"></i> AI Engineering</div>
-              <div class="stack-items">
-                <div class="stack-chip" data-tool="rag" tabindex="0">
-                  <i class="bi bi-search"></i>
-                  <span>RAG & Vector Search</span>
-                </div>
-                <div class="stack-chip" data-tool="prompt-eng" tabindex="0">
-                  <i class="bi bi-chat-square-text"></i>
-                  <span>Prompt Engineering</span>
-                </div>
-                <div class="stack-chip" data-tool="llmops" tabindex="0">
-                  <i class="bi bi-graph-up"></i>
-                  <span>LLMOps</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Row 2: Development + Automation + Infrastructure & Security -->
-
-          <!-- Development -->
-          <div class="stack-cell stack-dev">
-            <div class="stack-cell-bg" aria-hidden="true"></div>
-            <div class="stack-cell-content">
-              <div class="stack-cat"><i class="bi bi-code-slash"></i> Development</div>
-              <div class="stack-items">
-                <div class="stack-chip" data-tool="python" tabindex="0">
-                  <i class="bi bi-braces"></i>
-                  <span>Python</span>
-                </div>
-                <div class="stack-chip" data-tool="javascript" tabindex="0">
-                  <i class="bi bi-filetype-js"></i>
-                  <span>JavaScript</span>
-                </div>
-                <div class="stack-chip" data-tool="sql" tabindex="0">
-                  <i class="bi bi-database"></i>
-                  <span>SQL</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Automation -->
-          <div class="stack-cell stack-auto">
-            <div class="stack-cell-bg" aria-hidden="true"></div>
-            <div class="stack-cell-content">
-              <div class="stack-cat"><i class="bi bi-diagram-3"></i> Automation</div>
-              <div class="stack-items">
-                <div class="stack-chip stack-chip-hero" data-tool="n8n" tabindex="0">
-                  <i class="bi bi-diagram-3"></i>
-                  <span>n8n</span>
-                  <small>Core platform</small>
-                </div>
-                <div class="stack-chip" data-tool="make" tabindex="0">
-                  <i class="bi bi-gear"></i>
-                  <span>Make.com</span>
-                </div>
-                <div class="stack-chip" data-tool="data-eng" tabindex="0">
-                  <i class="bi bi-arrow-left-right"></i>
-                  <span>API Integrations</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Infrastructure & Security -->
-          <div class="stack-cell stack-infra">
-            <div class="stack-cell-bg" aria-hidden="true"></div>
-            <div class="stack-cell-content">
-              <div class="stack-cat"><i class="bi bi-shield-lock"></i> Infra & Security</div>
-              <div class="stack-items">
-                <div class="stack-chip" data-tool="azure" tabindex="0">
-                  <i class="bi bi-cloud"></i>
-                  <span>MS Azure</span>
-                </div>
-                <div class="stack-chip" data-tool="cybersecurity" tabindex="0">
-                  <i class="bi bi-shield-check"></i>
-                  <span>Cybersecurity</span>
-                </div>
-                <div class="stack-chip" data-tool="bsc-cyber" tabindex="0">
-                  <i class="bi bi-mortarboard"></i>
-                  <span>BSc IT & Cybersec</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ==================== SERVICES ==================== -->
-    <section class="section" id="services">
-      <div class="container">
-        <span class="section-label reveal">What I Offer</span>
-        <h2 class="section-title reveal reveal-delay-1">
-          Services that <span class="gradient-text">deliver results</span>
-        </h2>
-        <p class="section-description reveal reveal-delay-2">Tailored AI and automation solutions designed to simplify workflows, optimize processes, and empower growth.</p>
-      </div>
-
-      <div class="svc-showcase">
-
-        <!-- Row 1: 2 cards, first one large -->
-        <div class="svc-row reveal">
-          <div class="svc-card svc-card-wide" data-svc="01" data-svc-id="automation">
-            <div class="svc-card-glow" aria-hidden="true"></div>
-            <div class="svc-number" aria-hidden="true">01</div>
-            <div class="svc-icon-wrap svc-purple">
-              <i class="bi bi-lightning-charge"></i>
-              <div class="svc-icon-ring" aria-hidden="true"></div>
-            </div>
-            <div class="svc-body">
-              <h3>AI-Powered Automation</h3>
-              <p>Streamline repetitive tasks using n8n, Make.com, and custom API integrations — improving efficiency and eliminating manual work.</p>
-              <div class="svc-stack">
-                <span>n8n</span><span>Make.com</span><span>APIs</span><span>Webhooks</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="svc-card" data-svc="02" data-svc-id="ai-solutions">
-            <div class="svc-card-glow" aria-hidden="true"></div>
-            <div class="svc-number" aria-hidden="true">02</div>
-            <div class="svc-icon-wrap svc-blue">
-              <i class="bi bi-cpu"></i>
-              <div class="svc-icon-ring" aria-hidden="true"></div>
-            </div>
-            <div class="svc-body">
-              <h3>Custom AI Solutions</h3>
-              <p>From private ChatGPT instances to bespoke AI tools — tailored to your business needs and security requirements.</p>
-              <div class="svc-stack">
-                <span>Azure</span><span>LLMs</span><span>RAG</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Row 2: 3 equal cards -->
-        <div class="svc-row svc-row-triple reveal">
-          <div class="svc-card" data-svc="03" data-svc-id="data-analysis">
-            <div class="svc-card-glow" aria-hidden="true"></div>
-            <div class="svc-number" aria-hidden="true">03</div>
-            <div class="svc-icon-wrap svc-cyan">
-              <i class="bi bi-bar-chart-line"></i>
-              <div class="svc-icon-ring" aria-hidden="true"></div>
-            </div>
-            <div class="svc-body">
-              <h3>Data Analysis & Insights</h3>
-              <p>Python and SQL for in-depth analysis — transforming raw data into actionable insights for smarter decisions.</p>
-              <div class="svc-stack">
-                <span>Python</span><span>SQL</span><span>Analytics</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="svc-card svc-card-highlight" data-svc="04" data-svc-id="training">
-            <div class="svc-card-glow" aria-hidden="true"></div>
-            <div class="svc-number" aria-hidden="true">04</div>
-            <div class="svc-icon-wrap svc-pink">
-              <i class="bi bi-people"></i>
-              <div class="svc-icon-ring" aria-hidden="true"></div>
-            </div>
-            <div class="svc-body">
-              <h3>Training & Workshops</h3>
-              <p>Hands-on AI and automation training — from beginners to advanced, adapted to your industry.</p>
-              <div class="svc-stack">
-                <span>Workshops</span><span>1-on-1</span><span>Teams</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="svc-card" data-svc="05" data-svc-id="workflow">
-            <div class="svc-card-glow" aria-hidden="true"></div>
-            <div class="svc-number" aria-hidden="true">05</div>
-            <div class="svc-icon-wrap svc-purple">
-              <i class="bi bi-arrows-angle-contract"></i>
-              <div class="svc-icon-ring" aria-hidden="true"></div>
-            </div>
-            <div class="svc-body">
-              <h3>Workflow Optimization</h3>
-              <p>Redesign your workflows with AI-driven tools — faster, smarter, and more reliable operations.</p>
-              <div class="svc-stack">
-                <span>BPA</span><span>RPA</span><span>AI Agents</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Row 3: Full-width featured card -->
-        <div class="svc-row reveal">
-          <div class="svc-card svc-card-full svc-card-featured" data-svc="06" data-svc-id="prototyping">
-            <div class="svc-card-glow" aria-hidden="true"></div>
-            <div class="svc-number" aria-hidden="true">06</div>
-            <div class="svc-featured-layout">
-              <div class="svc-icon-wrap svc-gradient">
-                <i class="bi bi-rocket-takeoff"></i>
-                <div class="svc-icon-ring" aria-hidden="true"></div>
-              </div>
-              <div class="svc-body">
-                <h3>Rapid Prototyping</h3>
-                <p>Turn your ideas into working products fast through vibe-coding and AI-assisted development — from concept to prototype in days, not months. I use Claude Code, Cursor, and Lovable to build at startup speed.</p>
-                <div class="svc-stack">
-                  <span>Claude Code</span><span>Cursor</span><span>Lovable</span><span>Vibe-coding</span><span>MVPs</span>
-                </div>
-              </div>
-              <div class="svc-featured-stat">
-                <span class="svc-featured-num">10x</span>
-                <span class="svc-featured-label">Faster than traditional dev</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- ==================== TESTIMONIALS ==================== -->
-    <section class="section testimonials-section" id="testimonials">
-      <div class="container">
-        <span class="section-label reveal">Client Feedback</span>
-        <h2 class="section-title reveal reveal-delay-1">
-          What people <span class="gradient-text">say about me</span>
-        </h2>
-        <br><br>
-
-        <div class="swiper testimonials-swiper reveal reveal-delay-2">
-          <div class="swiper-wrapper">
-
-            <div class="swiper-slide">
-              <div class="testimonial-card">
-                <div class="testimonial-stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p class="testimonial-quote">The course was definitely valuable. It's understandable and useful even for beginners. It encourages thinking and looking for solutions to complete everyday tasks much faster and more productively. The lecturer was AMAZING — it's important not only to be a specialist but also to be able to explain your knowledge in a way that others can easily understand.</p>
-                <div class="testimonial-author">
-                  <img src="assets/img/testimonials/2.png" alt="Ozolkalns" class="testimonial-avatar" loading="lazy">
-                  <div>
-                    <div class="testimonial-name">Līga</div>
-                    <div class="testimonial-role">Administrator & Head of Management</div>
-                    <div class="testimonial-org">Ozolkalns</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-card">
-                <div class="testimonial-stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p class="testimonial-quote">The AI course was useful and managed to engage participants of different levels in working with artificial intelligence. It truly is an exciting field that offers many opportunities in tourism.</p>
-                <div class="testimonial-author">
-                  <img src="assets/img/testimonials/1.png" alt="Kārļamuiža" class="testimonial-avatar" loading="lazy">
-                  <div>
-                    <div class="testimonial-name">Jānis</div>
-                    <div class="testimonial-role">Owner</div>
-                    <div class="testimonial-org">Kārļamuiža</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-card">
-                <div class="testimonial-stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p class="testimonial-quote">Very useful, informative, and complex topics were explained in a clear and understandable way. Not a single moment was boring. I will definitely apply the knowledge gained in practice. A big thank you for the effort and the opportunity. The best course I've participated in so far.</p>
-                <div class="testimonial-author">
-                  <img src="assets/img/testimonials/3.png" alt="Boards You" class="testimonial-avatar" loading="lazy">
-                  <div>
-                    <div class="testimonial-name">Elīna</div>
-                    <div class="testimonial-role">Project Manager</div>
-                    <div class="testimonial-org">Boards You</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="swiper-slide">
-              <div class="testimonial-card">
-                <div class="testimonial-stars">
-                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
-                </div>
-                <p class="testimonial-quote">I very much value Aleksis' entrepreneurial spirit when he can see the opportunity beyond his direct responsibilities. His ability to take initiative is highly visible both in personal growth and in his committed way of fulfilling work duties. Aleksis is very proficient in current technologies, adapts quickly, and performs efficiently in dynamically changing environments.</p>
-                <div class="testimonial-author">
-                  <img src="assets/img/testimonials/4.png" alt="HyperScan" class="testimonial-avatar" loading="lazy">
-                  <div>
-                    <div class="testimonial-name">Juris</div>
-                    <div class="testimonial-role">Chief Growth Officer</div>
-                    <div class="testimonial-org">HyperScan</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-          <div class="swiper-pagination"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CONTACT ==================== -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <span class="section-label reveal" style="justify-content: center;">Let's Connect</span>
-        <h2 class="contact-heading reveal reveal-delay-1">
-          Ready to <span class="gradient-text">work together</span>?
-        </h2>
-        <p class="contact-text reveal reveal-delay-2">
-          Whether you need AI consulting, automation solutions, or team training — I'd love to hear about your project.
-        </p>
-        <div class="contact-actions reveal reveal-delay-3">
-          <button onclick="openChatWithBooking()" class="btn-primary-gradient">
-            <i class="bi bi-calendar-check"></i> Book a Meeting
-          </button>
-          <a href="mailto:aleksis@kaliz.ai" class="btn-outline">
-            <i class="bi bi-envelope"></i> aleksis@kaliz.ai
-          </a>
-          <a href="https://www.linkedin.com/in/aleksis-kalis/" target="_blank" rel="noopener noreferrer" class="btn-outline">
-            <i class="bi bi-linkedin"></i> LinkedIn
-          </a>
-        </div>
-        <hr class="contact-divider reveal reveal-delay-4">
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <span class="footer-copy">&copy; 2026 Aleksis Kālis &middot; Kaliz.ai &middot; Rīga, Latvia</span>
-        <div class="footer-links">
-          <a href="https://www.linkedin.com/in/aleksis-kalis/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          <a href="mailto:aleksis@kaliz.ai" aria-label="Email"><i class="bi bi-envelope"></i></a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scroll to Top -->
-  <a href="#hero" class="scroll-top" id="scrollTop" aria-label="Scroll to top">
-    <i class="bi bi-arrow-up"></i>
-  </a>
-
-  <!-- AI Chat Widget — starts minimized -->
-  <div class="chat-outer minimized" id="chatWidget">
-    <!-- Nudge — positioned outside the border wrapper -->
-    <div class="chat-nudge" id="chatNudge">Book a free consultation</div>
-    <!-- Running border light -->
-    <div class="chat-border-glow" aria-hidden="true"></div>
-    <!-- Inner widget -->
-    <div class="chat-inner">
-      <div class="chat-header" onclick="toggleChat()">
-        <div class="chat-header-info">
-          <div class="chat-avatar">
-            <div class="chat-avatar-ring" aria-hidden="true"></div>
-            <span>AK</span>
-          </div>
-          <div class="chat-header-text">
-            <h4>AI Assistant</h4>
-            <span class="chat-status"><span class="chat-status-dot"></span> Online</span>
-          </div>
-        </div>
-        <button class="chat-minimize-btn" id="minimizeBtn" aria-label="Toggle chat">
-          <i class="bi bi-plus-lg"></i>
-        </button>
-      </div>
-      <div class="chat-messages" id="chatMessages">
-        <div class="chat-message bot">
-          Hi! I'm Aleksis's AI assistant. I can help you with AI automation solutions, answer questions about services, and schedule consultations. How can I help?
-        </div>
-      </div>
-      <div class="chat-input-area">
-        <input type="text" id="chatInput" placeholder="Ask anything..." onkeypress="handleChatKeyPress(event)">
-        <button class="chat-send-btn" id="chatSendBtn" onclick="sendChatMessage()">
-          <i class="bi bi-send"></i>
-        </button>
-      </div>
-    </div>
+  <div class="blue" data-tone="blue">
+    <section class="step tools" id="start" data-key="stairs"><div class="over">
+      <h2 data-t="go.h">How we start</h2>
+      <ol class="tool-list" data-pick="stairs">
+        <li><h3 data-t="go.1">We talk for 30 minutes</h3><p data-t="go.1p">You tell me what takes the most time. There is nothing to prepare.</p></li>
+        <li><h3 data-t="go.2">I get to know your work</h3><p data-t="go.2p">I talk to the people who do it every day and find out where the data is and who may see it.</p></li>
+        <li><h3 data-t="go.3">I build and test</h3><p data-t="go.3p">The tool goes live only after testing, and I keep watching it afterwards. The code, the data and all access stay with you.</p></li>
+        <li><h3 data-t="go.4">I train your team</h3><p data-t="go.4p">Hands-on, with the people who will use it.</p></li>
+      </ol>
+    </div></section>
   </div>
 
-  <!-- Popovers (body-level for absolute positioning) -->
-  <div class="popover" id="toolPopover">
-    <div class="popover-handle"></div>
-    <button class="popover-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-    <div class="popover-tool-header">
-      <div class="popover-tool-icon" id="popToolIcon"></div>
-      <div>
-        <h4 class="popover-tool-name" id="popToolName"></h4>
-        <span class="popover-tool-cat" id="popToolCat"></span>
-      </div>
+  <div class="blue end" id="contact" data-tone="blue">
+    <section class="step last" data-key="stack"><div class="hold over">
+      <h2 class="giant" data-t="contact.h">Tell me what takes your team hours.</h2>
+      <div class="cta"><a class="btn" href="mailto:aleksis@kaliz.ai?subject=Call%20request" data-booking data-t="book">Book a call</a><p class="note" data-t="call.mail">30 minutes in English or Latvian, free and with no obligation. No preparation needed. I reply within one working day.</p></div>
+      <p class="links"><a class="link" href="mailto:aleksis@kaliz.ai">aleksis@kaliz.ai</a> <a class="link" href="https://www.linkedin.com/in/aleksis-kalis/" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
-    <p class="popover-desc" id="popToolDesc"></p>
-    <div class="popover-exp">
-      <div class="popover-exp-label"><i class="bi bi-lightning-charge"></i> Where I use it</div>
-      <div class="popover-exp-items" id="popToolExp"></div>
-    </div>
+    <footer class="over"><p data-t="foot.1">© 2026 Aleksis Kālis, Kaliz.ai. Rīga, Latvia.</p></footer></section>
   </div>
-
-  <div class="popover popover-svc" id="svcPopover">
-    <div class="popover-handle"></div>
-    <button class="popover-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-    <div class="popover-svc-header">
-      <div class="popover-svc-icon" id="popSvcIcon"></div>
-      <h4 class="popover-svc-title" id="popSvcTitle"></h4>
-    </div>
-    <p class="popover-svc-text" id="popSvcText"></p>
-    <div class="popover-svc-cta">
-      <button class="popover-svc-btn popover-svc-btn-primary" id="popSvcBookBtn">
-        <i class="bi bi-calendar-check"></i> Book a Call
-      </button>
-      <a href="#contact" class="popover-svc-btn popover-svc-btn-secondary" id="popSvcContactBtn">
-        <i class="bi bi-envelope"></i> Get in Touch
-      </a>
-    </div>
-  </div>
-
-  <div class="popover-backdrop" id="popoverBackdrop"></div>
-
-  <!-- Typed.js -->
-  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-
-  <!-- Swiper JS -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
-  <script>
-    // ===== Preloader =====
-    window.addEventListener('load', () => {
-      const preloader = document.getElementById('preloader');
-      preloader.classList.add('loaded');
-      setTimeout(() => preloader.remove(), 500);
-    });
-
-    // ===== Scroll Reveal (Intersection Observer) =====
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // ===== Navbar Scroll Effect =====
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
-
-    // ===== Active Nav Link =====
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
-
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop - 150;
-        if (window.scrollY >= sectionTop) {
-          current = section.getAttribute('id');
-        }
-      });
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-          link.classList.add('active');
-        }
-      });
-    });
-
-    // ===== Mobile Menu =====
-    const navToggle = document.getElementById('navToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const mobileMenuClose = document.getElementById('mobileMenuClose');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-
-    function openMobileMenu() {
-      mobileMenu.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeMobileMenu() {
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    navToggle.addEventListener('click', openMobileMenu);
-    mobileMenuClose.addEventListener('click', closeMobileMenu);
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
-    });
-
-    // ===== Scroll to Top =====
-    const scrollTopBtn = document.getElementById('scrollTop');
-    window.addEventListener('scroll', () => {
-      scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
-    });
-
-    // ===== Typed.js =====
-    const typedEl = document.querySelector('.typed');
-    if (typedEl) {
-      var isMobile = window.innerWidth <= 600;
-      var src = isMobile && typedEl.getAttribute('data-typed-mobile')
-        ? typedEl.getAttribute('data-typed-mobile')
-        : typedEl.getAttribute('data-typed-items');
-      var items = src.split(',').map(function(s) { return s.trim(); });
-      new Typed('.typed', {
-        strings: items,
-        typeSpeed: 50,
-        backSpeed: 30,
-        backDelay: 2000,
-        loop: true,
-        showCursor: true,
-        cursorChar: '|'
-      });
-    }
-
-    // ===== Counter Animation =====
-    const counters = document.querySelectorAll('.counter');
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const counter = entry.target;
-          const target = parseInt(counter.getAttribute('data-target'));
-          const duration = 2000;
-          const increment = target / (duration / 16);
-          let current = 0;
-
-          const updateCounter = () => {
-            current += increment;
-            if (current < target) {
-              counter.textContent = Math.floor(current).toLocaleString();
-              requestAnimationFrame(updateCounter);
-            } else {
-              counter.textContent = target.toLocaleString();
-            }
-          };
-          updateCounter();
-          counterObserver.unobserve(counter);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    counters.forEach(c => counterObserver.observe(c));
-
-    // ===== Swiper (Testimonials) =====
-    new Swiper('.testimonials-swiper', {
-      loop: true,
-      speed: 600,
-      autoplay: { delay: 5000, disableOnInteraction: false },
-      slidesPerView: 1,
-      spaceBetween: 24,
-      pagination: { el: '.swiper-pagination', clickable: true },
-      breakpoints: {
-        768: { slidesPerView: 2 },
-        1024: { slidesPerView: 2 }
-      }
-    });
-
-    // ===== Card Mouse-Follow Glow =====
-    document.querySelectorAll('.svc-card, .stack-cell').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const glow = card.querySelector('.svc-card-glow, .stack-cell-bg');
-        if (glow) {
-          glow.style.background = `radial-gradient(600px circle at ${x}px ${y}px, rgba(124,58,237,0.06), transparent 40%)`;
-          glow.style.opacity = '1';
-        }
-      });
-      card.addEventListener('mouseleave', () => {
-        const glow = card.querySelector('.svc-card-glow, .stack-cell-bg');
-        if (glow) glow.style.opacity = '0';
-      });
-    });
-
-    // ===== Chat Widget =====
-    const N8N_WEBHOOK_URL = 'https://kaliz.app.n8n.cloud/webhook/b3133f9e-3b48-481e-a645-f4fa7a965234';
-    let isChatMinimized = true; // starts minimized
-    let sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
-    let nudgeInterval = null;
-    let nudgeCount = 0;
-
-    function toggleChat() {
-      const widget = document.getElementById('chatWidget');
-      const minimizeBtn = document.getElementById('minimizeBtn');
-      isChatMinimized = !isChatMinimized;
-      if (isChatMinimized) {
-        widget.classList.add('minimized');
-        minimizeBtn.innerHTML = '<i class="bi bi-plus-lg"></i>';
-        document.body.style.overflow = '';
-      } else {
-        widget.classList.remove('minimized');
-        minimizeBtn.innerHTML = '<i class="bi bi-dash-lg"></i>';
-        stopNudge();
-        if (window.innerWidth <= 768) {
-          document.body.style.overflow = 'hidden';
-        }
-        setTimeout(() => document.getElementById('chatInput').focus(), 300);
-      }
-    }
-
-    // Open chat and send a booking message automatically
-    function openChatWithBooking() {
-      const widget = document.getElementById('chatWidget');
-      if (isChatMinimized) toggleChat();
-      // Small delay so the widget opens first
-      setTimeout(() => {
-        document.getElementById('chatInput').value = "Hi, I'd like to book a consultation.";
-        sendChatMessage();
-      }, 400);
-    }
-
-    // Nudge system — subtle periodic reminder
-    function startNudge() {
-      const nudge = document.getElementById('chatNudge');
-      const messages = [
-        'Book a free consultation',
-        'Ask me anything',
-        'Need AI help?',
-      ];
-
-      // First nudge after 8 seconds
-      setTimeout(() => {
-        if (!isChatMinimized) return;
-        showNudge(nudge, messages[0]);
-
-        // Then every 30 seconds, cycle messages (max 4 nudges)
-        nudgeInterval = setInterval(() => {
-          if (!isChatMinimized && nudgeCount < 4) {
-            clearInterval(nudgeInterval);
-            return;
-          }
-          if (nudgeCount >= 4) {
-            clearInterval(nudgeInterval);
-            return;
-          }
-          nudgeCount++;
-          showNudge(nudge, messages[nudgeCount % messages.length]);
-        }, 30000);
-      }, 8000);
-    }
-
-    function showNudge(el, text) {
-      el.textContent = text;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 4000);
-    }
-
-    function stopNudge() {
-      if (nudgeInterval) clearInterval(nudgeInterval);
-      const nudge = document.getElementById('chatNudge');
-      nudge.classList.remove('show');
-    }
-
-    // Start nudge cycle on page load
-    window.addEventListener('load', () => {
-      startNudge();
-    });
-
-    function handleChatKeyPress(event) {
-      if (event.key === 'Enter') sendChatMessage();
-    }
-
-    async function sendChatMessage() {
-      const input = document.getElementById('chatInput');
-      const message = input.value.trim();
-      if (!message || document.getElementById('chatSendBtn').disabled) return;
-
-      addChatMessage(message, 'user');
-      input.value = '';
-      setChatSendButtonState(false);
-      showChatTypingIndicator();
-
-      try {
-        const response = await fetch(N8N_WEBHOOK_URL, {
-          method: 'POST',
-          mode: 'cors',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            chatInput: message,
-            sessionId: sessionId,
-            timestamp: new Date().toISOString(),
-            source: 'website_chat'
-          })
-        });
-
-        removeChatTypingIndicator();
-        if (!response.ok) throw new Error('HTTP error: ' + response.status);
-
-        const responseText = await response.text();
-        let botMessage;
-        if (responseText) {
-          try {
-            const data = JSON.parse(responseText);
-            botMessage = data.output || data.response || data.message || "I received your message and I'm processing it.";
-          } catch (e) {
-            botMessage = responseText;
-          }
-        } else {
-          botMessage = "I received your message. Please check your email for any confirmations.";
-        }
-        addChatMessage(botMessage, 'bot');
-      } catch (error) {
-        removeChatTypingIndicator();
-        addChatMessage("I'm having trouble connecting right now. Please contact aleksis@kaliz.ai directly.", 'bot');
-      } finally {
-        setChatSendButtonState(true);
-      }
-    }
-
-    function addChatMessage(text, sender) {
-      const container = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'chat-message ' + sender;
-      div.textContent = text;
-      container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function showChatTypingIndicator() {
-      const container = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'chat-message typing';
-      div.id = 'chatTypingIndicator';
-      div.innerHTML = 'AI Assistant is typing<div class="typing-dots"><span></span><span></span><span></span></div>';
-      container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function removeChatTypingIndicator() {
-      const el = document.getElementById('chatTypingIndicator');
-      if (el) el.remove();
-    }
-
-    function setChatSendButtonState(enabled) {
-      document.getElementById('chatSendBtn').disabled = !enabled;
-    }
-
-    /* ========== Popover System ========== */
-
-    // Tool data
-    const toolData = {
-      'claude-code': { name: 'Claude Code', icon: 'bi-terminal', category: 'AI & Dev Tools', description: 'My primary development environment — an AI-native IDE for building full-stack applications, automating workflows, and pair-programming on complex problems.', experience: ['Built this entire website from design to deployment', 'Custom automation flows and API integrations for Kaliz.ai clients', 'Rapid prototyping of AI-powered tools for the Supreme Court of Latvia'] },
-      'chatgpt': { name: 'ChatGPT', icon: 'bi-chat-dots', category: 'AI & LLMs', description: 'Go-to for brainstorming, content generation, and quick research. GPT models for documentation, client communication, and exploring solutions.', experience: ['Architecting a private ChatGPT instance on Azure for the Central Election Commission', 'Training government teams on practical ChatGPT usage', 'Content creation and strategy development for Kaliz.ai clients'] },
-      'gemini': { name: 'Gemini', icon: 'bi-stars', category: 'AI & LLMs', description: 'Google\'s multimodal AI for deep Google Workspace integration, long-context analysis, and cross-referencing large document sets.', experience: ['Long-context document analysis for legal and government projects', 'Multimodal workflows combining text, image, and data analysis', 'Benchmarking responses across models for client solutions'] },
-      'n8n': { name: 'n8n', icon: 'bi-diagram-3', category: 'Automation', description: 'Core automation platform. Complex multi-step workflows connecting APIs, databases, AI models, and communication tools — all self-hosted.', experience: ['Built the AI assistant on this site — webhook → AI agent → Calendar + Gmail', 'Automated lead generation funnels at SIA HYPER — cold emails, CRM syncs', 'End-to-end client solutions at Kaliz.ai — intake forms to delivery'] },
-      'make': { name: 'Make.com', icon: 'bi-gear', category: 'Automation', description: 'Visual automation for managed, no-code-friendly solutions. Great for quick integrations and client handoffs.', experience: ['Client-facing automations where clients manage flows independently', 'Multi-platform integrations connecting CRMs, email tools, and databases', 'Rapid prototyping before building production-grade n8n flows'] },
-      'python': { name: 'Python', icon: 'bi-braces', category: 'Development', description: 'Primary language for data processing, AI/ML pipelines, scripting, and backend logic. The backbone of most technical projects.', experience: ['AI tool development for the Supreme Court — document processing pipelines', 'Data analysis and automation scripts for government projects', 'Computer vision coursework and labs at Vidzeme University'] },
-      'javascript': { name: 'JavaScript', icon: 'bi-filetype-js', category: 'Development', description: 'Essential for web development, n8n code nodes, and interactive frontend experiences across client-side and server-side logic.', experience: ['This website — custom animations, intersection observers, chat widget', 'n8n code nodes for complex data transformations', 'Interactive prototypes and client dashboards at Kaliz.ai'] },
-      'sql': { name: 'SQL', icon: 'bi-database', category: 'Development', description: 'Database querying and management for structured data — analytics, reporting, and building data pipelines.', experience: ['Database integrations in n8n workflows — querying, syncing, transforming', 'Analytics and reporting for lead generation at SIA HYPER', 'Data pipeline design for government AI projects'] },
-      'cursor': { name: 'Cursor', icon: 'bi-cursor', category: 'AI & Dev Tools', description: 'AI-powered code editor built on VS Code. Familiar experience with deep AI integration for faster, smarter development.', experience: ['Primary code editor for client projects alongside Claude Code', 'Teaching AI-assisted development workflows to students', 'Building and iterating on prototypes with AI code generation'] },
-      'vscode': { name: 'VS Code', icon: 'bi-code-square', category: 'AI & Dev Tools', description: 'Industry-standard code editor. Foundation for development with extensions, debugging, and Git integration.', experience: ['Long-standing development environment across all projects', 'Extension ecosystem for Python, JavaScript, and DevOps', 'Live coding demos during university lectures'] },
-      'lovable': { name: 'Lovable', icon: 'bi-heart', category: 'AI & Dev Tools', description: 'AI-native app builder for rapidly prototyping full-stack web applications. Ideas to working MVPs in hours, not weeks.', experience: ['Rapid client prototyping — validating ideas before full builds', 'Building internal tools and dashboards for government projects', 'Demonstrating AI-powered development to potential clients'] },
-      'azure': { name: 'MS Azure', icon: 'bi-cloud', category: 'Infrastructure', description: 'Cloud platform for deploying secure, scalable infrastructure. Strong for government projects requiring data residency and compliance.', experience: ['Private ChatGPT instance for the Central Election Commission of Latvia', 'Cloud infrastructure for AI tools at the Supreme Court', 'Enterprise-grade deployment environments for Kaliz.ai clients'] },
-      'cybersecurity': { name: 'Cybersecurity', icon: 'bi-shield-check', category: 'Security', description: 'Security-first mindset woven into everything I build — threat modeling, secure architecture, and responsible AI implementation.', experience: ['Security-minded architecture across all government AI projects', 'Secure deployment for self-hosted n8n instances and client data', 'Cybersecurity background informing responsible AI practices'] },
-      'windsurf': { name: 'Windsurf', icon: 'bi-wind', category: 'AI & Dev Tools', description: 'AI-native code editor with deep context awareness. Part of the AI coding toolkit for rapid iteration and multi-file editing.', experience: ['Rapid prototyping of AI-powered tools for client projects', 'Complementary AI assistant alongside Claude Code and Cursor', 'Testing and benchmarking AI coding tools for best-fit workflows'] },
-      'rag': { name: 'RAG & Vector Search', icon: 'bi-search', category: 'AI Engineering', description: 'Retrieval-Augmented Generation and semantic vector search — building production systems that ground LLM outputs in real data.', experience: ['Leading a major RAG-based semantic search procurement at Latvia\'s Supreme Court over 50,000+ court decisions', 'Defining ML foundations and technical requirements for production vector search systems', 'Designing retrieval pipelines that combine embedding models, reranking, and LLM generation'] },
-      'prompt-eng': { name: 'Prompt Engineering', icon: 'bi-chat-square-text', category: 'AI Engineering', description: 'Systematic prompt and context engineering for production AI systems — designing reliable prompt chains, managing context windows, and optimizing LLM outputs for real-world use.', experience: ['Prompt engineering for production automations at the Supreme Court — designing reliable prompt chains for legal document processing', 'Building LLM-powered lead validation pipelines at SIA HYPER with optimized prompts for cost-efficient large-context daily runs', 'Teaching practical prompt engineering techniques across government departments and university lectures'] },
-      'llmops': { name: 'LLMOps', icon: 'bi-graph-up', category: 'AI Engineering', description: 'End-to-end LLM lifecycle management — evaluation pipelines, output validation, monitoring, cost control, and production reliability.', experience: ['Building evaluation and monitoring pipelines for Supreme Court AI automations', 'Cost optimization across multiple LLM providers for high-volume daily processing at SIA HYPER', 'Designing output validation workflows to ensure AI reliability in government decision-making'] },
-      'git': { name: 'Git & GitHub', icon: 'bi-git', category: 'AI & Dev Tools', description: 'Version control and collaborative development — Git workflows, GitHub Actions, CI/CD pipelines, and open-source contribution.', experience: ['Managing all project repositories across Kaliz.ai client work', 'GitHub Pages deployment for this portfolio site', 'Teaching version control practices to university students'] },
-      'data-eng': { name: 'API Integrations', icon: 'bi-arrow-left-right', category: 'Infrastructure', description: 'End-to-end data engineering — designing API integrations, building data pipelines from ingestion through LLM processing to business-facing outputs.', experience: ['Architecting multi-platform API integrations with n8n and Make.com for Kaliz.ai clients', 'Building data pipelines connecting CRMs, email tools, and databases at SIA HYPER', 'Custom webhook and REST API development for the Supreme Court\'s AI systems'] },
-      'anthropic': { name: 'Anthropic (Claude)', icon: 'bi-cpu', category: 'AI Models', description: 'Claude model family for complex reasoning, coding, and long-context analysis. My primary AI for technical work through Claude Code and the API.', experience: ['Claude Code as primary development IDE — building full-stack applications and automations', 'Long-context document analysis for legal and government projects', 'API integration for production AI pipelines at Kaliz.ai'] },
-      'perplexity': { name: 'Perplexity', icon: 'bi-search', category: 'AI Models', description: 'AI-powered research engine for up-to-date information retrieval, fact-checking, and deep-dive research with source citations.', experience: ['Real-time research and fact-checking during client consulting sessions', 'Tech scouting and evaluating emerging AI platforms and frameworks', 'Sourcing documentation and references for government project proposals'] },
-      'bsc-cyber': { name: 'BSc IT Engineering, Cybersecurity', icon: 'bi-mortarboard', category: 'Security', description: 'Bachelor of Science in Information Technology Engineering with a specialization in Cybersecurity from Vidzeme University of Applied Sciences.', experience: ['Formal education in network security, cryptography, and threat modeling', 'Security-first mindset applied to all AI and automation projects', 'Now guest-lecturing on AI and computer vision at the same university'] }
-    };
-
-    // Service CTA data
-    const svcData = {
-      'automation': { title: 'AI-Powered Automation', icon: 'bi-lightning-charge', color: 'pop-purple', text: 'Let\'s automate your repetitive tasks and build intelligent workflows that save hours every week.' },
-      'ai-solutions': { title: 'Custom AI Solutions', icon: 'bi-cpu', color: 'pop-blue', text: 'Need a private AI instance or custom tool? Let\'s discuss your requirements and security needs.' },
-      'data-analysis': { title: 'Data Analysis & Insights', icon: 'bi-bar-chart-line', color: 'pop-cyan', text: 'Turn your raw data into actionable insights. Let\'s explore what your data can tell you.' },
-      'training': { title: 'Training & Workshops', icon: 'bi-people', color: 'pop-pink', text: 'Hands-on AI training tailored to your team\'s level and industry. From intro sessions to advanced workshops.' },
-      'workflow': { title: 'Workflow Optimization', icon: 'bi-arrows-angle-contract', color: 'pop-purple', text: 'Redesign your workflows with AI-driven tools for faster, smarter, and more reliable operations.' },
-      'prototyping': { title: 'Rapid Prototyping', icon: 'bi-rocket-takeoff', color: 'pop-gradient', text: 'Got an idea? Let\'s turn it into a working product in days, not months. AI-assisted development at startup speed.' }
-    };
-
-    const backdrop = document.getElementById('popoverBackdrop');
-    let activePopover = null;
-
-    function positionPopover(popover, anchor) {
-      // On mobile/tablet, use CSS bottom-sheet positioning
-      if (window.innerWidth <= 768) {
-        popover.classList.add('active');
-        return;
-      }
-
-      // Reset position for measurement
-      popover.style.left = '0';
-      popover.style.top = '0';
-      popover.classList.add('active');
-
-      const aRect = anchor.getBoundingClientRect();
-      const pRect = popover.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const scrollY = window.scrollY;
-      const gap = 10;
-      const navHeight = 70; // Keep popover below the fixed nav
-
-      // Try positioning to the right of the anchor
-      let left = aRect.right + gap;
-      let top = aRect.top + scrollY - 20;
-
-      // If it overflows right, try left side
-      if (left + pRect.width > vw - 16) {
-        left = aRect.left - pRect.width - gap;
-      }
-
-      // If left side also overflows, center below
-      if (left < 16) {
-        left = Math.max(16, aRect.left + (aRect.width / 2) - (pRect.width / 2));
-        top = aRect.bottom + scrollY + gap;
-      }
-
-      // Clamp horizontal
-      left = Math.max(16, Math.min(left, vw - pRect.width - 16));
-
-      // If it would go below viewport, position above
-      if ((top - scrollY) + pRect.height > vh - 16) {
-        top = aRect.top + scrollY - pRect.height - gap;
-      }
-
-      // Clamp vertical — never overlap the fixed nav
-      top = Math.max(scrollY + navHeight, top);
-
-      popover.style.left = left + 'px';
-      popover.style.top = top + 'px';
-    }
-
-    function closeAllPopovers() {
-      document.querySelectorAll('.popover.active').forEach(function(p) {
-        p.classList.remove('active');
-      });
-      backdrop.classList.remove('active');
-      activePopover = null;
-      // Unlock body scroll on mobile
-      document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.top = '';
-      document.body.style.width = '';
-      if (window._scrollLockY !== undefined) {
-        window.scrollTo(0, window._scrollLockY);
-        delete window._scrollLockY;
-      }
-    }
-
-    function lockBodyScroll() {
-      if (window.innerWidth <= 768) {
-        window._scrollLockY = window.scrollY;
-        document.body.style.position = 'fixed';
-        document.body.style.top = '-' + window._scrollLockY + 'px';
-        document.body.style.width = '100%';
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    // Tool chip clicks
-    const toolPopover = document.getElementById('toolPopover');
-
-    document.querySelectorAll('.stack-chip[data-tool]').forEach(function(chip) {
-      chip.addEventListener('click', function(e) {
-        e.stopPropagation();
-        var id = this.dataset.tool;
-        var d = toolData[id];
-        if (!d) return;
-
-        // If clicking same chip, toggle off
-        if (activePopover === 'tool-' + id) { closeAllPopovers(); return; }
-        closeAllPopovers();
-
-        document.getElementById('popToolIcon').innerHTML = '<i class="bi ' + d.icon + '"></i>';
-        document.getElementById('popToolName').textContent = d.name;
-        document.getElementById('popToolCat').textContent = d.category;
-        document.getElementById('popToolDesc').textContent = d.description;
-        document.getElementById('popToolExp').innerHTML = d.experience.map(function(item) {
-          return '<div class="popover-exp-item">' + item + '</div>';
-        }).join('');
-
-        toolPopover.style.position = 'absolute';
-        positionPopover(toolPopover, this);
-        backdrop.classList.add('active');
-        activePopover = 'tool-' + id;
-        lockBodyScroll();
-      });
-
-      chip.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          this.click();
-        }
-      });
-    });
-
-    // Service card clicks
-    var svcPopover = document.getElementById('svcPopover');
-
-    document.querySelectorAll('.svc-card[data-svc-id]').forEach(function(card) {
-      card.style.cursor = 'pointer';
-      card.addEventListener('click', function(e) {
-        e.stopPropagation();
-        var id = this.dataset.svcId;
-        var d = svcData[id];
-        if (!d) return;
-
-        if (activePopover === 'svc-' + id) { closeAllPopovers(); return; }
-        closeAllPopovers();
-
-        document.getElementById('popSvcIcon').className = 'popover-svc-icon ' + d.color;
-        document.getElementById('popSvcIcon').innerHTML = '<i class="bi ' + d.icon + '"></i>';
-        document.getElementById('popSvcTitle').textContent = d.title;
-        document.getElementById('popSvcText').textContent = d.text;
-
-        svcPopover.style.position = 'absolute';
-        positionPopover(svcPopover, this);
-        backdrop.classList.add('active');
-        activePopover = 'svc-' + id;
-        lockBodyScroll();
-      });
-    });
-
-    // "Book a Call" inside service popover opens chat
-    document.getElementById('popSvcBookBtn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      closeAllPopovers();
-      openChatWithBooking();
-    });
-
-    // "Get in Touch" closes popover
-    document.getElementById('popSvcContactBtn').addEventListener('click', function() {
-      closeAllPopovers();
-    });
-
-    // Experience card inline expand/collapse
-    document.querySelectorAll('.exp-card[data-exp-id]').forEach(function(card) {
-      card.addEventListener('click', function(e) {
-        e.stopPropagation();
-        closeAllPopovers();
-
-        var wasExpanded = this.classList.contains('exp-expanded');
-        var clickedCard = this;
-
-        // Find any other expanded card above this one
-        var otherExpanded = [];
-        document.querySelectorAll('.exp-card.exp-expanded').forEach(function(c) {
-          if (c !== clickedCard) otherExpanded.push(c);
-        });
-
-        if (otherExpanded.length > 0) {
-          // Snapshot clicked card's viewport position
-          var topBefore = clickedCard.getBoundingClientRect().top;
-
-          // Instantly collapse other cards (no animation) so layout settles immediately
-          otherExpanded.forEach(function(c) {
-            c.style.transition = 'none';
-            var detail = c.querySelector('.exp-detail');
-            var inner = c.querySelector('.exp-detail-inner');
-            var content = c.querySelector('.exp-detail-content');
-            if (detail) detail.style.transition = 'none';
-            if (inner) inner.style.transition = 'none';
-            if (content) content.style.transition = 'none';
-            c.classList.remove('exp-expanded');
-          });
-
-          // Force layout recalc so the collapse takes effect now
-          void clickedCard.offsetHeight;
-
-          // Correct scroll to keep clicked card in same viewport spot
-          var topAfter = clickedCard.getBoundingClientRect().top;
-          var drift = topAfter - topBefore;
-          if (drift !== 0) {
-            window.scrollBy(0, drift);
-          }
-
-          // Re-enable transitions after a frame
-          requestAnimationFrame(function() {
-            otherExpanded.forEach(function(c) {
-              c.style.transition = '';
-              var detail = c.querySelector('.exp-detail');
-              var inner = c.querySelector('.exp-detail-inner');
-              var content = c.querySelector('.exp-detail-content');
-              if (detail) detail.style.transition = '';
-              if (inner) inner.style.transition = '';
-              if (content) content.style.transition = '';
-            });
-          });
-        }
-
-        // Toggle this card (with animation)
-        if (!wasExpanded) {
-          clickedCard.classList.add('exp-expanded');
-        } else {
-          clickedCard.classList.remove('exp-expanded');
-        }
-      });
-    });
-
-    // Close expanded cards when clicking outside
-    document.addEventListener('click', function() {
-      document.querySelectorAll('.exp-card.exp-expanded').forEach(function(c) {
-        c.classList.remove('exp-expanded');
-      });
-    });
-
-    // Close popovers on scroll (prevents floating disconnected panels)
-    // Skip on mobile when body scroll is locked (position:fixed)
-    var scrollCloseTimer = null;
-    window.addEventListener('scroll', function() {
-      if (activePopover && document.body.style.position !== 'fixed') {
-        if (scrollCloseTimer) clearTimeout(scrollCloseTimer);
-        scrollCloseTimer = setTimeout(function() {
-          closeAllPopovers();
-        }, 50);
-      }
-    }, { passive: true });
-
-    // Close handlers
-    document.querySelectorAll('.popover-close').forEach(function(btn) {
-      btn.addEventListener('click', function(e) {
-        e.stopPropagation();
-        closeAllPopovers();
-      });
-    });
-
-    backdrop.addEventListener('click', closeAllPopovers);
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeAllPopovers();
-    });
-  </script>
-
+</main>
+<script src="assets/lv.js"></script>
+<script type="module" src="assets/main.js"></script>
 </body>
 </html>
