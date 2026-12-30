@@ -120,7 +120,7 @@ export function camera(c, aspect) {
   const sp = Math.sin(c.pitch), cp = Math.cos(c.pitch), sy = Math.sin(c.yaw), cy = Math.cos(c.yaw);
   const back = [sy * sp, -cy * sp, cp]; let r = [cy, sy, 0], u = cross(back, r);
   if (c.roll) { const a = Math.cos(c.roll), b = Math.sin(c.roll), r0 = r, u0 = u; r = r0.map((x, i) => x * a + u0[i] * b); u = u0.map((x, i) => x * a - r0[i] * b); }
-  const eye = [0, 1, 2].map((i) => c.look[i] + back[i] * c.dist), f = 1 / Math.tan(FOV / 2), n = 0.3, F = 90;
+  const eye = [0, 1, 2].map((i) => c.look[i] + back[i] * c.dist), f = 1 / Math.tan(FOV / 2), n = 0.3, F = 160; // Round 23: a phone's scenes stand further back (the widest, the three services, at about 96)
   const P = new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, -c.sx, -c.sy, (F + n) / (n - F), -1, 0, 0, 2 * F * n / (n - F), 0]);
   return { eye, vp: mul(P, view(eye, r, u, back)) };
 }

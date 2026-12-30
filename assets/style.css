@@ -193,6 +193,14 @@ h1:lang(lv), h2:lang(lv), h3:lang(lv), .tool-list h4:lang(lv), .num:lang(lv), .q
 .hero h1:lang(lv) { line-height: 0.98; }
 /* Round 18: a link or button reached with the keyboard is never hidden under the bar; a click on an in-page link still lands on the section's own top. */
 html:has(:focus-visible) { scroll-padding-top: 84px; }
+/* Round 23: on a phone the words come first. They start higher, sit above the desk and its labels, and the section's own colour runs behind them,
+   so when the reader scrolls on, a scene slides under the text instead of the text fading out over it. */
+@media (max-width: 899px) {
+  .blue { --tb: var(--blue); } .court { --tb: var(--court); } .ink { --tb: var(--ink); } .red { --tb: var(--red); } .night { --tb: var(--night); } .dawn { --tb: var(--dawn); } .sun { --tb: var(--sun); } .green { --tb: var(--green); }
+  .hold { --pt: 49svh; z-index: 3; padding-top: var(--pt); } .dawn .hold { --pt: 44svh; } .last .hold { --pt: 51svh; }
+  .hold::before { content: ""; position: absolute; z-index: -1; inset: calc(var(--pt) - 24px) calc(-1 * var(--m)) 0; background: linear-gradient(transparent, var(--tb) 24px); pointer-events: none; }
+  .flat .hold::before, .measure .hold::before { display: none; }
+}
 /* Round 18: the scroll stops are measured with the sticky holds in their own place. */
 .measure .hold { position: static !important; }
 /* Round 17: a denser scrim behind the opening words over the film (B), so the text keeps 3:1 or more on the bright whiteboard. */

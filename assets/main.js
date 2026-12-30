@@ -91,11 +91,11 @@ async function start() {
   let vw, vh, textR = 0, poses, cams = {}, keys = [], p = 0, target = 0, intro = still.matches || scrollY > 40 || HV === 1 || HV === 2 || HV >= 6 ? 1 : 0, last = 0, tags = [], solid = [], holds = [], dirty = true, fine = 1, slow = -90, pace = 16.7, trial = null, dprNow = 1;
   const cur = new Float32Array(N * STRIDE), flowTmp = new Float32Array(STRIDE), aspect = () => vw / vh;
 
-  const region = (reg, c) => (reg === F ? { cx: 0, cy: 0, w: 1, h: 1 } : small.matches ? (c && c.boxS) || { cx: 0, cy: 0.4, w: 0.94, h: 0.44 } : (c && c.box) || { cx: 0.45, cy: -0.02, w: 0.5, h: 0.84 });
+  const region = (reg, c) => (reg === F ? { cx: 0, cy: 0, w: 1, h: 1 } : small.matches ? (c && c.boxS) || { cx: 0, cy: 0.465, w: 0.94, h: 0.44 } : (c && c.box) || { cx: 0.45, cy: -0.02, w: 0.5, h: 0.84 });
   const solve = (c) => {
     const g = region(c.reg, c), t = Math.tan(FOV / 2) * 2, S = small.matches, fit = (S && c.fitS) || c.fit; let dist;
     if (c.reg === F) dist = Math.max(c.fit[0] / (t * aspect()), c.fit[1] / t) * (small.matches ? 0.62 : 1);
-    else dist = Math.max(fit[0] / (t * aspect() * g.w), fit[1] / (t * g.h));
+    else dist = Math.max(fit[0] / (t * aspect() * g.w), fit[1] / (t * g.h)) / (S && c !== KEYS.hero.cam ? 0.85 : 1); // Round 23: on a phone the words come first, so every scene but the opening desk is 15 % smaller
     return { look: (S && c.lookS) || c.look, dist, pitch: S && c.pitchS != null ? c.pitchS : c.pitch || 0, yaw: S && c.yawS != null ? c.yawS : c.yaw || 0, roll: c.roll || 0, sx: g.cx, sy: g.cy };
   };
 
@@ -120,7 +120,7 @@ async function start() {
     // Round 17 (council): a section taller than the screen settles with its heading under the bar, not behind it (lists everywhere; on a phone other text sits under the scene on purpose).
     const bar = $('.nav') ? $('.nav').offsetHeight : 72, barH = bar + 24;
     const sticky = new Set($$('.hold').filter((h) => getComputedStyle(h).position === 'sticky')); root.classList.add('measure'); /* Round 18: the holds are sticky; measured in their own place the stops do not depend on the scroll position */
-    keys = $$('[data-key]').map((el) => { const b = el.getBoundingClientRect(); let y = el.dataset.at === 'top' || (el.dataset.at === 'top-s' && small.matches) ? b.top + scrollY : b.top + scrollY + (b.height - vh) / 2; const hd = el.matches('section') && (el.classList.contains('tools') || !small.matches) && el.querySelector('h2, h3'); if (hd) { const top = hd.getBoundingClientRect().top + scrollY, hold = hd.closest('.hold'), hb = sticky.has(hold) && hold.getBoundingClientRect(), T = hb ? hb.top + scrollY : 0, end = hb ? b.bottom + scrollY - hb.height : 0; const at = (v) => (hb ? (v < T ? T - v : v <= end ? 0 : end - v) + top - T : top - v); /* where the heading stands on the screen at scroll v, a stuck hold included */ if (at(y) < bar + 8) y = Math.min(y, top - barH); } return { k: el.dataset.key, y }; });
+    keys = $$('[data-key]').map((el) => { const b = el.getBoundingClientRect(), sh = small.matches && el.querySelector(':scope > .hold'); let y = el.dataset.at === 'top' || (el.dataset.at === 'top-s' && small.matches) ? b.top + scrollY : b.top + scrollY + (sh && sticky.has(sh) ? Math.max(0, Math.min((b.height - vh) / 2, b.height - sh.getBoundingClientRect().height)) : (b.height - vh) / 2); /* Round 23: on a phone a long text settles where its words start under the scene, not pushed up into it */ const hd = el.matches('section') && (el.classList.contains('tools') || !small.matches) && el.querySelector('h2, h3'); if (hd) { const top = hd.getBoundingClientRect().top + scrollY, hold = hd.closest('.hold'), hb = sticky.has(hold) && hold.getBoundingClientRect(), T = hb ? hb.top + scrollY : 0, end = hb ? b.bottom + scrollY - hb.height : 0; const at = (v) => (hb ? (v < T ? T - v : v <= end ? 0 : end - v) + top - T : top - v); /* where the heading stands on the screen at scroll v, a stuck hold included */ if (at(y) < bar + 8) y = Math.min(y, top - barH); } return { k: el.dataset.key, y }; });
     root.classList.remove('measure');
     solid = $$('.solid').map((el) => { const b = el.getBoundingClientRect(); return [b.top + scrollY, b.bottom + scrollY]; });
     holds = $$('.hold').filter((h) => !h.closest('.last')); dirty = true;
@@ -223,7 +223,6 @@ async function start() {
     if (slow > 14 && !trial && !window.__lockFine && dprNow * fine > 0.95) { trial = { n: 0, pace, from: fine }; scale(fine * 0.86); }
     if (canvas.dataset.on !== '1') { canvas.dataset.on = '1'; canvas.style.visibility = ''; }
 
-    if (small.matches) holds.forEach((h) => { const r = h.getBoundingClientRect(); if (r.bottom > -40 && r.top < vh) h.style.opacity = clamp(1 + (r.bottom - vh + 24) / (vh * 0.16)); });
     { const y0 = PIN && !small.matches && keys[1] ? keys[1].y : 0; if (y < y0 + vh * 1.2) { const o = PIN && small.matches ? clamp(1.3 - y / (vh * 0.3)) : clamp(1.15 - (y - y0) / (vh * 0.42)); heroText.style.opacity = o; heroText.style.visibility = o < 0.01 ? 'hidden' : ''; if (HV === 2) for (const el of heroText.children) el.style.opacity = o; } else if (heroText.style.visibility !== 'hidden') { heroText.style.opacity = 0; heroText.style.visibility = 'hidden'; /* Round 19: a jump past the opening hides it too (the arrow is fixed to the screen) */ } }
     if (small.matches) fades.forEach((el) => { const v = clamp((el.getBoundingClientRect().top / vh - 0.44) / 0.07); el.style.opacity = el.parentNode.dataset.pick && !el.classList.contains('on') ? v * 0.72 : v; });
     const n = Math.min(Math.floor(p), keys.length - 2), f = clamp(p - n); let kA = keys[n].k, kB = keys[n + 1].k, ka = KEYS[kA], kb = KEYS[kB], t = still.matches ? Math.round(f) : kb.early ? clamp((f - 0.03) / 0.4) : hold(f);
