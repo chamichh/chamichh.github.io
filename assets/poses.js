@@ -198,31 +198,49 @@ export function makePoses(print, layout) {
   // Round 16: the morning as a small workshop that reads from left to right. A board comes off the pile onto the saw bench with its far end against the stop,
   // the mitre saw comes down at 3.1 m and the 1.1 m offcut tips off the end of the bench into the crate below; the board goes over to two trestles,
   // a roller paints it grey from the far end, and it joins the finished stack. Everything is at true scale: 1 m is 1.55 units, the blade is 32 cm across.
-  const CPX = 3.3, XB = 4.75, BT = 1.35, YC = BL / 2 - CUTL, PZ = BT + 0.2, XP = 6.65, TT = 0.95, PX = 8.75, SZ0 = 0.13, YE = -1.95, CT = 16, CPH = 0.155;
+  // Round 24: each thing as it is in a real workshop. The pile (four across, so it stands clear of the bench) and the stack lie on bearers, the painted boards dry on stickers, the bench top is brown film-faced
+  // plywood with a plywood fence and the saw's own short aluminium fence, the turntable is round, the crate slatted, the tray has a deep end and a slope, the tin and the roller are round.
+  const CPX = 3.065, XB = 4.75, BT = 1.35, YC = BL / 2 - CUTL, PZ = BT + 0.2, XP = 6.65, TT = 0.95, PX = 8.6, SZ0 = 0.13, YE = -1.95, CT = 16, CPH = 0.155, PB = 0.1, ST = 0.03, RR = 0.055;
   const SX = XB, BY = YC, MAINY = (BL - CUTL) / 2, OFFY = -(BL / 2 - OFFL / 2), BZ = BT + 0.014 + BH / 2, TZ = TT + BH / 2, CRATE = [XB, -2.47];
-  const FRAME = [0.2, 0.23, 0.3], TOP = [0.27, 0.3, 0.37], ALU = [0.7, 0.73, 0.79], CRATEC = [0.55, 0.42, 0.3], HORSE = [0.86, 0.66, 0.42], MOTOR = [0.25, 0.28, 0.35];
+  const FRAME = [0.2, 0.23, 0.3], PLY = [0.4, 0.27, 0.19], ALU = [0.7, 0.73, 0.79], CRATEC = [0.55, 0.42, 0.3], HORSE = [0.86, 0.66, 0.42], MOTOR = [0.25, 0.28, 0.35], LABEL = [0.93, 0.92, 0.88];
+  const STKW = 5 * BW + 4 * 0.04, layZ = (L) => SZ0 + L * (BH + ST) + BH / 2, STKY = [-2.0, 0, 2.0].map((d) => MAINY + d), TRAY = flat([XP - 0.1, -2.3, 0], 0.15), TIN = [XP + 0.66, -1.95];
+  // Round things: a disc is six strips across one centre, 30° apart, whose ends close into a twelve-sided edge; an upright tube is one sheet rolled into a ring, as the mug on the desk.
+  const disc = (x, y, z, D, th, c) => [0, 1, 2, 3, 4, 5].map((k) => ({ p: [x, y, z], r: [0, 0, k * PI / 6], d: [D, 0.27 * D, th], c }));
+  const tube = (x, y, z, R, h, c) => ({ p: [x - R, y, z], q: [0, -Math.SQRT1_2, 0, Math.SQRT1_2], d: [h, 2 * PI * R, 0.012], b: -2 * PI, c });
+  // The tray's slope rises 0.16 rad toward its shallow end; `onRamp` lays a thing on it, `h` above the slope's middle plane.
+  const RAMP = rig([0, 0, 0], 0.16, 0.15)(0, 0, 0, [1, 1, 1]).q, onRamp = (v, h, d, c) => ({ ...TRAY(0, v, 0.055 + (v - 0.09) * Math.tan(0.16) + h, d), q: RAMP, c });
   const SAW = [
-    // The bench: a dark top on four braced legs, long enough for the 3.1 m piece, so only the offcut hangs over its near end.
-    { p: [XB, (YE + 3.45) / 2, BT - 0.05], d: [0.95, 3.45 - YE, 0.1], c: TOP },
+    // The bench: a top of brown film-faced plywood on four braced steel legs, long enough for the 3.1 m piece, so only the offcut hangs over its near end.
+    { p: [XB, (YE + 3.45) / 2, BT - 0.05], d: [0.95, 3.45 - YE, 0.1], c: PLY },
     ...[[-0.38, -1.2], [0.38, -1.2], [-0.38, 3.0], [0.38, 3.0]].map(([dx, y]) => ({ p: [XB + dx, y, (BT - 0.1) / 2], d: [0.08, 0.08, BT - 0.1], c: FRAME })),
     ...[-0.38, 0.38].map((dx) => ({ p: [XB + dx, 0.9, 0.32], d: [0.06, 4.2, 0.06], c: FRAME })),
-    // The saw's turntable flush with the bench, the fence behind the board with a gap for the blade, the post the arm pivots on, and the blue stop 3.1 m from the cut.
-    { p: [XB + 0.1, YC, BT + 0.007], d: [1.05, 0.56, 0.014], c: ALU },
-    { p: [XB + 0.17, (YC + 0.07 + 3.45) / 2, BT + 0.09], d: [0.05, 3.45 - YC - 0.07, 0.18], c: ALU }, { p: [XB + 0.17, (YE + YC - 0.07) / 2, BT + 0.09], d: [0.05, YC - 0.07 - YE, 0.18], c: ALU },
+    // The saw sits in the bench with its table flush: the base, the round turntable with the slot for the blade, the saw's own aluminium fence each side of the blade
+    // and a plywood fence along the rest of the bench, the post the arm pivots on, and the blue stop 3.1 m from the cut.
+    { p: [XB + 0.05, YC, BT + 0.006], d: [0.85, 0.62, 0.012], c: MOTOR }, ...disc(XB - 0.02, YC, BT + 0.013, 0.42, 0.004, ALU), { p: [XB - 0.02, YC, BT + 0.016], d: [0.44, 0.025, 0.002], c: INKC },
+    ...[[YC + 0.4, 3.45], [YE, YC - 0.4]].map(([y0, y1]) => ({ p: [XB + 0.17, (y0 + y1) / 2, BT + 0.06], d: [0.05, y1 - y0, 0.12], c: PLY })),
+    ...[[YC + 0.07, YC + 0.4], [YC - 0.4, YC - 0.07]].map(([y0, y1]) => ({ p: [XB + 0.17, (y0 + y1) / 2, BT + 0.08], d: [0.05, y1 - y0, 0.16], c: ALU })),
     { p: [XB + 0.5, YC + 0.14, BT + 0.11], d: [0.14, 0.14, 0.22], c: FRAME },
     { p: [XB, BL / 2 + 0.06, BT + 0.08], d: [0.34, 0.1, 0.16], c: BLUE },
-    // The crate under the overhang.
-    { p: [CRATE[0], CRATE[1], 0.02], d: [1.3, 1.95, 0.04], c: CRATEC }, ...[[-0.62, 0, 0.06, 1.95], [0.62, 0, 0.06, 1.95], [0, -0.945, 1.3, 0.06], [0, 0.945, 1.3, 0.06]].map(([dx, dy, w, h]) => ({ p: [CRATE[0] + dx, CRATE[1] + dy, 0.25], d: [w, h, 0.5], c: CRATEC })),
-    // Two trestles, a roller tray with grey paint and the paint tin.
+    // The crate under the overhang: three slats a side on corner posts, so the offcuts show between them.
+    { p: [CRATE[0], CRATE[1], 0.02], d: [1.3, 1.95, 0.04], c: CRATEC },
+    ...[0, 1, 2].flatMap((j) => [[-0.635, 0, 0.03, 1.95], [0.635, 0, 0.03, 1.95], [0, -0.96, 1.3, 0.03], [0, 0.96, 1.3, 0.03]].map(([dx, dy, w, h], s) => ({ p: [CRATE[0] + dx, CRATE[1] + dy, 0.095 + j * 0.155], d: [w, h, 0.11], c: CRATEC.map((v) => v * (0.9 + 0.2 * rnd(j * 4 + s, 7))) }))),
+    ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => ({ p: [CRATE[0] + sx * 0.6, CRATE[1] + sy * 0.925, 0.25], d: [0.07, 0.07, 0.46], c: CRATEC.map((v) => v * 0.85) })),
+    // Two trestles.
     ...[-0.55, 2.35].flatMap((y) => [{ p: [XP, y, TT - 0.05], d: [0.9, 0.13, 0.1], c: HORSE }, ...[[-0.34, 1], [-0.34, -1], [0.34, 1], [0.34, -1]].map(([dx, sd]) => ({ p: [XP + dx, y + sd * 0.11, (TT - 0.1) / 2], r: [sd * 0.22, 0, 0], d: [0.07, 0.07, TT - 0.06], c: HORSE }))]),
-    { p: [XP + 0.05, -2.3, 0.035], r: [0, 0, 0.12], d: [0.62, 0.8, 0.07], c: ALU }, { p: [XP + 0.05, -2.33, 0.072], r: [0, 0, 0.12], d: [0.5, 0.5, 0.008], c: PAINT },
-    { p: [XP + 0.95, -2.05, 0.21], d: [0.36, 0.36, 0.42], c: ALU }, { p: [XP + 0.95, -2.05, 0.424], d: [0.3, 0.3, 0.012], c: PAINT },
-    // Bearers under the finished stack.
-    ...[-0.4, 2.1].map((y) => ({ p: [PX, y, 0.06], d: [1.45, 0.16, 0.12], c: [0.36, 0.3, 0.26] })),
+    // The roller tray: four walls, the deep end full of grey paint, the slope with a wet patch and two ribs.
+    ...[[-0.22, 0, 0.02, 0.62], [0.22, 0, 0.02, 0.62], [0, -0.31, 0.46, 0.02], [0, 0.31, 0.46, 0.02]].map(([u, v, w, l]) => TRAY(u, v, 0.05, [w, l, 0.1], { c: ALU })),
+    TRAY(0, -0.165, 0.035, [0.42, 0.27, 0.01], { c: PAINT }), onRamp(0.09, 0, [0.42, 0.44, 0.012], ALU), onRamp(0.06, 0.008, [0.4, 0.14, 0.003], PAINT), ...[0.17, 0.24].map((v) => onRamp(v, 0.009, [0.4, 0.018, 0.006], [0.6, 0.63, 0.69])),
+    // The tin, open, with its label and the grey paint in it, and its lid on the floor beside it.
+    tube(TIN[0], TIN[1], 0.15, 0.14, 0.3, ALU), tube(TIN[0], TIN[1], 0.14, 0.146, 0.16, LABEL), ...disc(TIN[0], TIN[1], 0.26, 0.255, 0.01, PAINT), ...disc(TIN[0] + 0.32, TIN[1] + 0.14, 0.008, 0.29, 0.012, ALU), tube(TIN[0] + 0.32, TIN[1] + 0.14, 0.014, 0.145, 0.026, ALU),
+    // The finished stack on three bearers, with a sticker between every two layers so the paint dries, as a yard stacks it.
+    ...STKY.map((y) => ({ p: [PX, y, 0.06], d: [STKW + 0.14, 0.14, 0.12], c: CRATEC })),
+    ...[0, 1, 2].flatMap((L) => STKY.map((y) => ({ p: [PX, y, layZ(L) + BH / 2 + ST / 2], d: [STKW + 0.05, 0.05, ST], c: HORSE }))),
+    // The pile still to cut, on bearers like every pack in the yard.
+    ...[-2.4, 0, 2.4].map((y) => ({ p: [CPX, y, PB / 2], d: [4 * G + 0.16, 0.13, PB], c: CRATEC })),
   ];
   const cl = (v) => Math.max(0, Math.min(1, v)), sm = (v) => { v = cl(v); return v * v * (3 - 2 * v); };
   const qmul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
-  const PILE = [CPX + 1.5 * G, MAINY, H * 7 + 0.12], STK = (b) => [PX + (((b + 1) % 5) - 2) * (BW + 0.04), MAINY, SZ0 + (BH + 0.006) * 3.5];
+  const PILE = [CPX + 0.5 * G, MAINY, PB + H * 10.5], STK = (b) => [PX + (((b + 1) % 5) - 2) * (BW + 0.04), MAINY, layZ(3)];
   // The arm's angle while one board is on the bench: up, down through the board at the mark, a moment in the cut, up again.
   const sawA = (f) => (f < 0.09 ? 0.6 : f < 0.15 ? 0.6 * (1 - sm((f - 0.09) / 0.06)) : f < 0.17 ? 0 : 0.6 * sm((f - 0.17) / 0.05));
   const head = (al) => { const c = Math.cos(al), s = Math.sin(al), bc = [XB + 0.5 - 0.5 * c, YC, PZ + 0.5 * s]; return { bc, q: [0, Math.sin(al / 2), 0, Math.cos(al / 2)], at: (lx, ly, lz) => [bc[0] + lx * c + lz * s, YC + ly, bc[2] - lx * s + lz * c] }; };
@@ -247,8 +265,9 @@ export function makePoses(print, layout) {
       const rest = [CRATE[0] + (((b + 1) % 5) - 2) * 0.235, CRATE[1] + jit * 2, 0.08 + 3 * 0.075], zE = BT + 0.014, dy0 = OFFY - YE, dz0 = BH / 2;
       const tip = (th) => [XB + jit, YE + dy0 * Math.cos(th) - dz0 * Math.sin(th), zE + dy0 * Math.sin(th) + dz0 * Math.cos(th)];
       if (ph < 0.15) return put(arr, 0, { p: [P[0] + jit, OFFY, P[2]], d: [BW * sc, OFFL, BH * sc], c: woodC, w: 1 });
-      if (ph < 0.2) { const th = sm((ph - 0.15) / 0.05) * 0.95; return put(arr, 0, { p: tip(th), r: [th, 0, 0], d: [BW, OFFL, BH], c: woodC, w: 1 }); }
-      if (ph < 0.26) { const s = cl((ph - 0.2) / 0.06), A = tip(0.95); return put(arr, 0, { p: A.map((v, j) => v + (rest[j] - v) * (j === 2 ? s * s : s)), r: [0.95 * (1 - s), 0, jit * s], d: [BW, OFFL, BH], c: woodC, w: 1 }); }
+      // Round 24: it tips until its far end meets the crate, then slides off the edge and falls flat, in about 0.7 s, as a real offcut does.
+      if (ph < 0.172) { const s = cl((ph - 0.15) / 0.022), th = s * s * 0.9; return put(arr, 0, { p: tip(th), r: [th, 0, 0], d: [BW, OFFL, BH], c: woodC, w: 1 }); }
+      if (ph < 0.194) { const s = cl((ph - 0.172) / 0.022), g = s * s, A = tip(0.9); return put(arr, 0, { p: A.map((v, j) => v + (rest[j] - v) * (j === 2 ? g : s)), r: [0.9 * (1 - g), 0, jit * s], d: [BW, OFFL, BH], c: woodC, w: 1 }); }
       const out = cl((ph - 0.9) / 0.06); return put(arr, 0, { p: rest, r: [0, 0, jit], d: [BW * (1 - out), OFFL * (1 - out), BH * (1 - out)], c: woodC, w: 1 });
     }
     // The blade: eight steel strips make a round, toothed disc, spinning in the plane of the cut.
@@ -262,16 +281,18 @@ export function makePoses(print, layout) {
     if (k < 28) { const j = k - 21, I = f > 0.11 && f < 0.18 ? Math.sin(cl((f - 0.11) / 0.07) * PI) : 0, ph = (time * 1.9 + j * 0.14) % 1, sc = 0.05 * (1 - ph) * I, x = XB - 0.2 - ph * 0.7 * (0.6 + rnd(j, 1)), z = BT + 0.08 + ph * 0.3 - ph * ph * 0.7;
       return put(arr, 0, { p: [x, YC + (rnd(j, 2) - 0.5) * 0.35 * ph, x > XB - 0.5 ? Math.max(BT + 0.02, z) : z], r: [ph * 4 + j, ph * 3, j], d: [sc, sc, sc * 0.4], c: [0.95, 0.82, 0.58] }); }
     // The roller: in its tray until a board is on the trestles, then from the far end of the board to the near end, and back to the tray.
-    if (k < 31) { const { ph: pf } = which(0.25), v = cl((pf - 0.31) / 0.15), y1 = MAINY + CUTL / 2 - 0.12, y2 = MAINY - CUTL / 2 + 0.12, onB = [XP, y1 - v * (y1 - y2), TZ + BH / 2 + 0.055], tray = [XP + 0.05, -2.33, 0.135];
+    if (k < 31 || k === 32) { const { ph: pf } = which(0.25), v = cl((pf - 0.31) / 0.15), y1 = MAINY + CUTL / 2 - 0.12, y2 = MAINY - CUTL / 2 + 0.12, onB = [XP, y1 - v * (y1 - y2), TZ + BH / 2 + RR + 0.015], tray = TRAY(0, 0.14, 0.069 + RR + 0.015, [1, 1, 1]).p;
       const u = pf < 0.29 ? 0 : pf < 0.31 ? sm((pf - 0.29) / 0.02) : pf < 0.46 ? 1 : 1 - sm((pf - 0.46) / 0.03), R = tray.map((t, j) => t + (onB[j] - t) * u); if (u > 0 && u < 1) R[2] += Math.sin(u * PI) * 0.4;
-      if (k === 28) return put(arr, 0, { p: R, d: [0.34, 0.11, 0.11], c: PAINT });
+      // Round 24: the roller is round, a sleeve rolled into a tube, on a steel axle that comes out of its end and bends up to the handle.
+      if (k === 28) return put(arr, 0, { p: [R[0], R[1], R[2] + RR], d: [0.3, 2 * PI * RR, 0.03], b: -2 * PI, c: PAINT });
+      if (k === 32) return put(arr, 0, { p: [R[0] + 0.17, R[1], R[2]], d: [0.06, 0.018, 0.018], c: ALU });
       const th = 0.85, ay = -Math.sin(th), az = Math.cos(th), off = k === 29 ? 0.25 : 0.6;
-      return put(arr, 0, { p: [R[0] + 0.19, R[1] + ay * off, R[2] + az * off], r: [th, 0, 0], d: k === 29 ? [0.025, 0.025, 0.5] : [0.065, 0.065, 0.2], c: k === 29 ? ALU : INKC }); }
+      return put(arr, 0, { p: [R[0] + 0.2, R[1] + ay * off, R[2] + az * off], r: [th, 0, 0], d: k === 29 ? [0.025, 0.025, 0.5] : [0.065, 0.065, 0.2], c: k === 29 ? ALU : INKC }); }
     // The painted part of the board on the trestles.
     if (k === 31) { const { b, ph: pf } = which(0.25), v = cl((pf - 0.31) / 0.15), y1 = MAINY + CUTL / 2, yr = y1 - v * CUTL, on = pf >= 0.3 && pf < 0.47 && v > 0; return put(arr, 0, { p: [XP + jitOf(b), (yr + y1) / 2, TZ + 0.0005], d: on ? [BW * 1.01, y1 - yr, BH * 1.02] : [0, 0, 0], c: PAINT }); }
     put(arr, 0, { p: [XP, MAINY, TZ], d: [0, 0, 0] });
   } };
-  all.craftTags = [{ p: [XB + 0.1, 2.2, BT + 0.75] }, { p: [PX, -1.25, 0.6] }];
+  all.craftTags = [{ p: [XB + 0.1, 2.2, BT + 0.75] }, { p: [PX + 0.15, -2.4, 0] }]; // Round 24: the second label lies on the floor in front of the stack it counts, clear of the tray and the tin
 
   const nightPhone = (i) => i === 600 ? { p: PHN, r: [0, 0, PHR], d: [1.6, 3.2, 0.11], c: INKC } : { p: [PHN[0], PHN[1], PHN[2] + 0.061], r: [0, 0, PHR], d: [1.46, 2.92, 0.01], t: 1, uv: [E.chat[0], E.chat[1] + 2, E.chat[2], E.chat[3]] }; // the phone's screen lights itself
   // sold: the 60 sold boards on their own pile; quote: where the quote is; screen: what the system shows; flow: which moving things are on; cut: the morning.
@@ -280,9 +301,9 @@ export function makePoses(print, layout) {
     if (i >= BOARD && i < BOARD + 214) {
       const j = i - BOARD, s = j - 154, mv = sold && s >= 0, q = mv ? s : j, col = q % 12, lay = Math.floor(q / 12), jit = (rnd(i, 3) - 0.5) * 0.1;
       if (cut && s < 0) return gone(a, i, [stackX + (col - 5.5) * G, jit, H * (lay + 0.5)]);
-      if (cut && s >= 0 && s < 40) return put(a, i, { p: [CPX + ((s % 6) - 2.5) * G, jit, H * (Math.floor(s / 6) + 0.5)], d: [BW, BL, BH], ...wood });  // the 40 uncut boards, moved next to the saw bench
+      if (cut && s >= 0 && s < 40) return put(a, i, { p: [CPX + ((s % 4) - 1.5) * G, jit, PB + H * (Math.floor(s / 4) + 0.5)], d: [BW, BL, BH], ...wood });  // the 40 uncut boards, moved next to the saw bench, four across on bearers
       if (cut && s >= 40 && s < 44) return gone(a, i, [XB, MAINY, BZ]);
-      if (cut && s >= 44) { const m = s - 44; return put(a, i, { p: [PX + ((m % 5) - 2) * (BW + 0.04), MAINY + jit * 0.4, SZ0 + (BH + 0.006) * (Math.floor(m / 5) + 0.5)], d: [BW, CUTL, BH], c: PAINT, w: 0 }); }
+      if (cut && s >= 44) { const m = s - 44; return put(a, i, { p: [PX + ((m % 5) - 2) * (BW + 0.04), MAINY + jit * 0.4, layZ(Math.floor(m / 5))], d: [BW, CUTL, BH], c: PAINT, w: 0 }); }
       return put(a, i, { p: [(mv ? soldX : stackX) + (col - 5.5) * G, jit, H * (lay + 0.5)], d: [BW, BL, BH], ...wood });
     }
     if (i >= CUT && i < CUT + 20) {
