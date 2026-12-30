@@ -154,7 +154,7 @@ export function printExtra(scale = 1) {
   // Round 15b: the Supreme Court's tools on one screen (560 × 350), side by side; a mentor's badge (240 × 340).
   { const x0 = 4, y0 = 2404, w = 560, h = 350, T = W.atHome; c.fillStyle = '#f1f3f7'; c.fillRect(x0, y0, w, h); c.fillStyle = INK; c.fillRect(x0, y0, w, 64);
     c.fillStyle = '#fff'; fit(T.t, 30, 720, 320, 'condensed'); c.fillText(T.t, x0 + 22, y0 + 42); c.fillStyle = '#b9c0d6'; font(17, 480); c.textAlign = 'right'; c.fillText(T.s, x0 + w - 22, y0 + 40); c.textAlign = 'left';
-    const cw = (w - 44 - 28) / 3, ch = 112; W.tools.forEach((n, k) => { const x = x0 + 22 + (k % 3) * (cw + 14), y = y0 + 86 + Math.floor(k / 3) * (ch + 14); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, cw, ch, 10); c.fill(); c.fillStyle = '#d5daea'; c.beginPath(); c.roundRect(x + 14, y + 14, 28, 28, 7); c.fill(); c.fillStyle = INK; fit(n, 20, 620, cw - 28); c.fillText(n, x + 14, y + ch - 22); });
+    const cw = (w - 44 - 28) / 3, nr = Math.ceil(W.tools.length / 3), ch = (h - 86 - 22 - (nr - 1) * 14) / nr; W.tools.forEach((n, k) => { const x = x0 + 22 + (k % 3) * (cw + 14), y = y0 + 86 + Math.floor(k / 3) * (ch + 14); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, cw, ch, 10); c.fill(); c.fillStyle = '#d5daea'; c.beginPath(); c.roundRect(x + 14, y + 14, 28, 28, 7); c.fill(); c.fillStyle = INK; fit(n, 20, 620, cw - 28); c.fillText(n, x + 14, y + ch - 22); });
     out.atHome = EUV(x0, y0, w, h); }
   { const x0 = 572, y0 = 2404, w = 240, h = 340, B = W.badge, mw = w - 36; c.fillStyle = '#fff'; c.fillRect(x0, y0, w, h); c.fillStyle = BLUE; c.fillRect(x0, y0, w, 56); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x0 + w / 2 - 30, y0 + 20, 60, 14, 7); c.fill();
     c.fillStyle = INK; fit(B.t, 52, 760, mw, 'condensed'); c.fillText(B.t, x0 + 18, y0 + 112); let y = y0 + 158;
@@ -196,21 +196,22 @@ export function printExtra(scale = 1) {
   const said = (k) => W.says[k].map(([a, b]) => (b ? W.person[a === 'B' ? 1 : 0] : a)).join('');
   const SW = 816, SH = 500;
   // One screen of the court's tools (816 × 500): the court's name and the tools down a blue side, the open tool's name across the top.
-  const chrome = (x0, y0, on, sub) => {
+  const chrome = (x0, y0, on, sub, title = W.tools[on]) => {
     c.fillStyle = '#eceef3'; c.fillRect(x0, y0, SW, SH); const sw = 196; c.fillStyle = BLUE; c.fillRect(x0, y0, sw, SH);
     c.fillStyle = '#fff'; fit(W.kit.t, 26, 720, sw - 36, 'condensed'); c.fillText(W.kit.t, x0 + 18, y0 + 42); c.fillStyle = 'rgba(255,255,255,0.28)'; c.fillRect(x0 + 18, y0 + 60, sw - 36, 2);
     W.tools.forEach((t, k) => { const y = y0 + 80 + k * 50; if (k === on) { c.fillStyle = '#fff'; c.fillRect(x0 + 8, y, sw - 16, 42); } c.fillStyle = k === on ? BLUE : '#fff'; fit(t, 20, k === on ? 700 : 560, sw - 44); c.fillText(t, x0 + 20, y + 28); });
-    c.fillStyle = '#fff'; c.fillRect(x0 + sw, y0, SW - sw, 70); c.fillStyle = INK; fit(W.tools[on], 40, 740, 360, 'condensed'); c.fillText(W.tools[on], x0 + sw + 24, y0 + 50);
+    c.fillStyle = '#fff'; c.fillRect(x0 + sw, y0, SW - sw, 70); c.fillStyle = INK; fit(title, 40, 740, 360, 'condensed'); c.fillText(title, x0 + sw + 24, y0 + 50);
     c.fillStyle = '#5b6070'; fit(sub, 20, 500, 200); c.textAlign = 'right'; c.fillText(sub, x0 + SW - 24, y0 + 46); c.textAlign = 'left';
     return { cx: x0 + sw + 18, cy: y0 + 88, cw: SW - sw - 36 }; };
   const bars = (x, y, w, h, hot, lo, axis) => { const P2 = W.kit, mx = Math.max(...P2.v), bw = w / P2.v.length;
     P2.v.forEach((v, j) => { const bh = (h - 26) * v / mx; c.fillStyle = j === 9 ? hot : lo; c.fillRect(x + j * bw + bw * 0.18, y + h - 26 - bh, bw * 0.64, bh); c.fillStyle = axis; font(Math.min(15, bw * 0.42), 560); c.textAlign = 'center'; c.fillText(P2.m[j], x + j * bw + bw / 2, y + h - 4); c.textAlign = 'left'; });
     c.fillStyle = axis; c.fillRect(x, y + h - 25, w, 2); };
   out.kit = [];
-  // The senators': the argument they ask about, the Senate's earlier rulings that come closest, the closest one in blue.
+  // The senators': an argument, and where the documents they gave the tool make the same one (file and page), the closest in blue.
   { const S = W.kit.sim, { cx, cy, cw } = chrome(0, 0, 1, S.n);
     c.fillStyle = '#fff'; c.fillRect(cx, cy, cw, 76); c.fillStyle = BLUE; c.fillRect(cx, cy, 6, 76); c.fillStyle = '#5b6070'; font(17, 560); c.fillText(S.s, cx + 22, cy + 28); c.fillStyle = INK; fit(`“${S.q}”`, 25, 620, cw - 44); c.fillText(`“${S.q}”`, cx + 22, cy + 60);
-    S.r.forEach(([k, y, pc], j) => { const ry = cy + 90 + j * 62, top = j === 0; c.fillStyle = top ? BLUE : '#fff'; c.fillRect(cx, ry, cw, 54);
+    c.fillStyle = '#5b6070'; fit(S.w, 18, 560, cw - 20); c.fillText(S.w, cx + 4, cy + 106);
+    S.r.forEach(([k, y, pc], j) => { const ry = cy + 120 + j * 62, top = j === 0; c.fillStyle = top ? BLUE : '#fff'; c.fillRect(cx, ry, cw, 54);
       c.fillStyle = top ? '#fff' : INK; fit(k, 23, 660, cw * 0.44); c.fillText(k, cx + 18, ry + 35); c.fillStyle = top ? '#cdd3ff' : '#5b6070'; font(21, 500); c.fillText(y, cx + cw * 0.52, ry + 35);
       const bw = 110, bx = cx + cw - 96 - bw; c.fillStyle = top ? 'rgba(255,255,255,0.3)' : '#e3e6ee'; c.fillRect(bx, ry + 23, bw, 9); c.fillStyle = top ? '#fff' : BLUE; c.fillRect(bx, ry + 23, bw * pc / 100, 9);
       c.fillStyle = top ? '#fff' : INK; font(23, 720); c.textAlign = 'right'; c.fillText(`${pc} %`, cx + cw - 18, ry + 35); c.textAlign = 'left'; });
@@ -223,10 +224,12 @@ export function printExtra(scale = 1) {
       c.fillStyle = hot ? '#fff' : INK; fit(f, 22, 600, cw * 0.5); c.fillText(f, cx + 52, ry + 35);
       c.fillStyle = hot ? '#fff' : k === 0 ? '#2e9e63' : '#9aa3bd'; c.beginPath(); c.arc(cx + cw * 0.62, ry + 27, 7, 0, 7); c.fill(); c.fillStyle = hot ? '#fff' : INK; fit(st, 21, hot ? 700 : 520, cw * 0.36 - 20); c.fillText(st, cx + cw * 0.62 + 16, ry + 35); });
     out.kit.push(EUV(0, 504, SW, SH)); }
-  // The staff's: the rulings published, month by month.
-  { const T = W.kit.stat, { cx, cy, cw } = chrome(0, 1008, 3, T.n);
-    c.fillStyle = '#fff'; c.fillRect(cx, cy, cw, SH - 88 - 16); c.fillStyle = INK; fit(T.s, 24, 680, cw - 40); c.fillText(T.s, cx + 20, cy + 38);
-    bars(cx + 20, cy + 60, cw - 40, SH - 88 - 16 - 76, BLUE, '#b9c3f6', '#5b6070');
+  // The staff's: the platform as it opens, every tool one row, the staff's own in blue.
+  { const H2 = W.kit.home, { cx, cy, cw } = chrome(0, 1008, -1, H2.s, H2.t), n = W.tools.length;
+    W.tools.forEach((t, k) => { const y = cy + k * 128, hot = k === n - 1; c.fillStyle = hot ? BLUE : '#fff'; c.beginPath(); c.roundRect(cx, y, cw, 114, 12); c.fill();
+      c.fillStyle = hot ? 'rgba(255,255,255,0.28)' : '#d5daea'; c.beginPath(); c.roundRect(cx + 22, y + 29, 56, 56, 12); c.fill();
+      c.fillStyle = hot ? '#fff' : INK; fit(t, 30, 700, cw - 170); c.fillText(t, cx + 100, y + 67);
+      c.strokeStyle = hot ? '#fff' : '#9aa3bd'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx + cw - 46, y + 43); c.lineTo(cx + cw - 30, y + 57); c.lineTo(cx + cw - 46, y + 71); c.stroke(); c.lineCap = 'butt'; });
     out.kit.push(EUV(0, 1008, SW, SH)); }
   // Before the tools: a draft judgment on the screen, with a senator's questions in the margin (816 × 500).
   { const x0 = 2050, y0 = 790, w = SW, h = SH, D = W.draft; c.fillStyle = '#dfe3ea'; c.fillRect(x0, y0, w, h);
@@ -238,7 +241,7 @@ export function printExtra(scale = 1) {
       c.strokeStyle = '#e0b400'; c.lineWidth = 2; c.beginPath(); c.moveTo(px + pw - 6, by + 18); c.lineTo(bx, by + 18); c.stroke();
       c.fillStyle = '#fff'; c.fillRect(bx, by, bw, bh); c.fillStyle = '#e0b400'; c.fillRect(bx, by, 5, bh); c.fillStyle = INK; L.forEach((l, i) => c.fillText(l, bx + 18, by + 30 + i * 24)); });
     out.draft = EUV(x0, y0, w, h); }
-  // The case law an assistant reads, marked up (360 × 510): two passages in yellow, one underlined in blue pen with a note beside it.
+  // The rulings an assistant reads, marked up (360 × 510): two passages in yellow, one underlined in blue pen with a note beside it.
   out.read = [0, 1].map((v) => { const x0 = 2050 + v * 364, y0 = 1300, w = 360, h = 510, R2 = W.read; c.fillStyle = '#fff'; c.fillRect(x0, y0, w, h);
     c.fillStyle = INK; fit(R2.t, 30, 740, w - 60, 'condensed'); c.fillText(R2.t, x0 + 30, y0 + 52); c.fillStyle = '#7a8196'; font(15, 500); c.fillText(R2.place.replace('2021', v ? '2019' : '2021'), x0 + 30, y0 + 76);
     font(16, 460); let y = y0 + 112, n = 0; (v ? [5, 1, 7, 9, 2, 4] : [2, 6, 0, 10, 3, 8]).forEach((k, s2) => { lines(said(k), w - 62).forEach((l) => { const tw = c.measureText(l).width;

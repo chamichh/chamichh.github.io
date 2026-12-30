@@ -67,7 +67,7 @@ export function makePoses(print, layout) {
       ...[0, PI / 6, PI / 3].map((t) => ({ p: at(0, HC - 0.08), r: [0, 0, turn + t], d: [0.42 * S, 0.42 * S, 0.02 * S], c: COFFEE })),
       { p: at(R + RH - 0.03, HC * 0.52), q: qm(qz, [0.5, 0.5, 0.5, 0.5]), d: [0.08 * S, PI * RH * S, 0.05 * S], b: -PI, c: WHITE }]; };
   const shot = (uv) => ({ u: 0, v: 0, w: 8.3, h: 5.1, uv });
-  // Round 22: first the court's work, as its people do it. A draft on the screen with a senator's questions in the margin, the case law an assistant
+  // Round 22: first the court's work, as its people do it. A draft on the screen with a senator's questions in the margin, the rulings an assistant
   // has marked up on the left, the staff's figures on the right, and in front a notebook page working out who needs what.
   const strew = (x, y, n, s0, uv, d) => Array.from({ length: n }, (_, k) => ({ p: [x + (rnd(k + s0, 11) - 0.5) * 1.3, y + (rnd(k + s0, 12) - 0.5) * 0.9, 0.02 + k * 0.012], r: [0, 0, (rnd(k + s0, 13) - 0.5) * 0.8], d, t: 1, uv: uv(k) }));
   scene('study', [...computer(0.9, 1.5, -0.1, 0.5, [], shot(E.draft)), ...strew(-3.6, 0.2, 8, 0, (k) => E.read[k % 2], [1.84, 2.6, 0.01]), ...strew(3.75, -1.25, 6, 5, () => E.figs, [2.6, 1.77, 0.01]),
