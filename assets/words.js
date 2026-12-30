@@ -56,9 +56,8 @@ export const W = {
     deal: { t: 'Contract', s: 'with a new supplier', p: ['Supplier', 'Buyer'] },
     proto: { app: 'Application', f: ['Name', 'Email', 'Your idea'], b: 'Send', sk: 'Idea', note: 'what should people fill in?' },
     mentor: ['Idea', 'Two months', 'A prototype people can use'],
-    craft: ['Custom order', '20 pcs cut to 3.1 m and painted'],
     chat: { who: 'Timber warehouse', sub: 'AI assistant', q: 'Do you have decking boards 45 × 145, 4.2 m? I need 60.', a: 'Yes, 214 in stock.', a2: '60 × €9.40 is €564.00. Delivery to Rīga is €40.00, so €604.00 in total incl. VAT.', pdf: 'Quote 1247.pdf', t: ['23:47', '23:47', '23:47', '23:48'] },
-    quote: { h: 'Quote 1247', valid: 'valid for 14 days', rows: [['Decking board 45 × 145, 4.2 m', '60 pcs × €9.40', '€564.00'], ['Delivery to Rīga', '', '€40.00']], total: ['Total incl. VAT', '€604.00'], note: 'Prices from live stock at the time of the quote.' },
+    quote: { h: 'Quote 1247', valid: 'valid for 14 days', rows: [['Decking board 45 × 145, 4.2 m', '60 pcs × €9.40', '€564.00'], ['Delivery to Rīga', '', '€40.00']], total: ['Total incl. VAT', '€604.00'], note: 'Prices from live stock at the time of the quote.', added: ['+ cut 20 to 3.1 m', '+ paint them grey'], by: 'Emma' },
   },
   lv: {
     long: long.lv,
@@ -102,8 +101,7 @@ export const W = {
     deal: { t: 'Līgums', s: 'ar jaunu piegādātāju', p: ['Piegādātājs', 'Pircējs'] },
     proto: { app: 'Pieteikums', f: ['Vārds', 'E-pasts', 'Jūsu ideja'], b: 'Nosūtīt', sk: 'Ideja', note: 'ko cilvēki aizpildīs?' },
     mentor: ['Ideja', 'Divi mēneši', 'Prototips, ko var lietot'],
-    craft: ['Nestandarta pasūtījums', '20 gab. sazāģēti 3,1 m un nokrāsoti'],
     chat: { who: 'Kokmateriālu noliktava', sub: 'AI asistents', q: 'Vai jums ir terases dēļi 45 × 145, 4,2 m? Vajag 60 gab.', a: 'Jā, noliktavā ir 214.', a2: '60 × 9,40 € ir 564,00 €. Piegāde uz Rīgu maksā 40,00 €, kopā ar PVN 604,00 €.', pdf: 'Piedāvājums 1247.pdf', t: ['23:47', '23:47', '23:47', '23:48'] },
-    quote: { h: 'Piedāvājums 1247', valid: 'derīgs 14 dienas', rows: [['Terases dēlis 45 × 145, 4,2 m', '60 gab. × 9,40 €', '564,00 €'], ['Piegāde uz Rīgu', '', '40,00 €']], total: ['Kopā ar PVN', '604,00 €'], note: 'Cenas un atlikumi uz piedāvājuma brīdi.' },
+    quote: { h: 'Piedāvājums 1247', valid: 'derīgs 14 dienas', rows: [['Terases dēlis 45 × 145, 4,2 m', '60 gab. × 9,40 €', '564,00 €'], ['Piegāde uz Rīgu', '', '40,00 €']], total: ['Kopā ar PVN', '604,00 €'], note: 'Cenas un atlikumi uz piedāvājuma brīdi.', added: ['+ 20 gab. sazāģēt 3,1 m', '+ nokrāsot pelēkus'], by: 'Ilze' },
   },
 }[LANG];
