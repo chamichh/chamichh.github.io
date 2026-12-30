@@ -23,21 +23,15 @@ const R = 'right', F = 'full';
 const KEYS = {
   hero: { pose: 'storm', tone: 'blue', cam: { look: [0, 0, 0], fit: [12, 7.5], reg: F, pitch: 0.2 }, float: 1, sun: [-0.5, 0.62, 1.15] },
   mess: { pose: 'heap', early: 1, tone: 'blue', cam: { look: [0, 0, 0.5], fit: [6.6, 6], fitS: [7.4, 7.6], lookS: [0, -0.7, 0.5], reg: R, pitch: 0.5, yaw: -0.4 }, sun: [-0.5, 0.62, 1.15] },
-  system: { pose: 'system', tone: 'court', cam: { look: [0, -0.7, 2.75], fit: [9.5, 8.4], reg: R, pitch: 1.16, yaw: 0.36 }, sun: [-0.62, -0.95, 1.05], lift: 1 },
-  tables: { pose: 'tables', tone: 'court', cam: { look: [0.2, -0.1, 0.9], fit: [10.2, 7.6], fitS: [11.4, 9.6], reg: R, pitch: 0.92, yaw: 0.2 }, sun: [-0.62, -0.95, 1.05] },
-  list: { pose: 'list', tone: 'court', cam: { look: [0, 0, 0], fit: [6.1, 7.9], reg: R } },
-  mine: { pose: 'mine', tone: 'court', cam: { look: [0, 0.1, 0.4], fit: [6.4, 7.6], reg: R, pitch: 0.5, yaw: 0.34 }, lift: 0.3, rows: 1 },
-  register: { pose: 'register', tone: 'court', cam: { look: [-0.5, -0.1, 1.3], fit: [10.4, 7], fitS: [12, 9.4], reg: R, pitch: 1.0, yaw: 0.22 }, sun: [-0.62, -0.95, 1.05], lift: 1.1 },
-  urgent: { pose: 'urgent', tone: 'court', cam: { look: [0.7, 0.45, 1.85], fit: [7.4, 5.2], fitS: [8, 6.4], reg: R, pitch: 1.18, yaw: 0.12 }, sun: [-0.62, -0.95, 1.05], lift: 0.5 },
-  sen: { pose: 'sen', tone: 'court', cam: { look: [0, 0, 1.15], fit: [7.7, 5.2], reg: R, pitch: 1.12, yaw: -0.24 }, tags: 'sen' },
   leak: { pose: 'leak', tone: 'ink', cam: { look: [0.45, 0.45, 0.9], fit: [9.8, 6.8], fitS: [11.6, 8.2], reg: R, pitch: 0.92, yaw: 0.14 }, tags: 'net', sun: [-0.5, -0.75, 1.3] },
   vault: { pose: 'vault', tone: 'ink', cam: { look: [0.45, 0.4, 0.7], fit: [9.8, 6.8], fitS: [11.6, 8.2], reg: R, pitch: 0.78, yaw: 0.14 }, tags: 'vault', sun: [-0.5, -0.75, 1.3] },
   find: { pose: 'find', tone: 'ink', cam: { look: [0, 0.75, 0], fit: [5.5, 5.9], fitS: [5.6, 7.4], lookS: [0, 0, 0], reg: R, pitch: 0.3, yaw: -0.12 }, slam: 1 },
   cover: { pose: 'cover', tone: 'ink', cam: { look: [0, 0.75, 0], fit: [5.5, 5.9], fitS: [5.6, 7.4], lookS: [0, 0, 0], reg: R, pitch: 0.3, yaw: 0.14 }, slam: 1 },
   twenty: { pose: 'twenty', tone: 'ink', cam: { look: [0, 0, 0], fit: [6.3, 6.9], reg: R }, lift: 0.4 },
   done: { pose: 'done', tone: 'ink', cam: { look: [0, 0, 1.3], fit: [5.2, 5.6], reg: R, pitch: 0.86, yaw: 0.5 } },
+  // Round 21: the court's other tools; the anonymised ruling stays, seen from further back.
+  more: { pose: 'done', tone: 'ink', cam: { look: [0, 0.1, 1.0], fit: [7.2, 7.6], reg: R, pitch: 0.62, yaw: 0.3 } },
   drawer: { pose: 'drawer', tone: 'court', cam: { look: [0, -0.1, 0.5], fit: [4.7, 4.9], reg: R, pitch: 0.92, yaw: 0.34 }, sun: [-0.55, -0.95, 1.1] },
-  used: { pose: 'three', tone: 'court', cam: { look: [0, -0.9, 1.3], fit: [9, 8.2], fitS: [12.4, 9.4], reg: R, pitch: 0.94, yaw: 0.14 }, tags: 'dept', sun: [-0.62, -0.95, 1.05] },
   seats: { pose: 'seats', tone: 'red', cam: { look: [0, 0.5, 0.3], fit: [9.2, 6.4], reg: R, pitch: 0.62 } },
   site: { pose: 'aside', tone: 'red', cam: { look: [0, 0.5, 0.3], fit: [9.2, 6.4], reg: R, pitch: 0.3 } },
   yard: { pose: 'yard', tone: 'green', cam: { look: [-1.7, 0, 0.4], fit: [10.8, 9.4], fitS: [12.4, 10], reg: R, pitch: 0.82, yaw: 0.5 }, sun: [-0.5, 0.62, 1.15] },
@@ -131,9 +125,9 @@ async function start() {
     holds = $$('.hold').filter((h) => !h.closest('.last')); dirty = true;
   }
 
-  // Tags over the stacks: the figures, in the page's own type.
-  const box = $('.tags'); const tag = (set, i, name, [d, o] = []) => { const el = document.createElement('p'); if (name && name.cap) { set = set.replace(' chip', ' cap'); el.textContent = name.cap; } else if (Array.isArray(name)) { el.innerHTML = `<strong>${name[0]}</strong><span>${name[1]}</span>`; el._top = 1; /* a two-line label hangs down from its work instead of growing up over it */ } else el.innerHTML = `${d ? `<b>${d}</b>` : ''}<span>${name}</span>${o ? `<i>${W.overdue(o)}</i>` : ''}`; el.className = set; box.append(el); return { set: set.split(' ')[0], i, el }; };
-  import('./words.js').then(({ SEN }) => { tags = [...SEN.map((v, i) => tag('sen', i, W.sen(i + 1), v)), ...['dept', 'offer', 'net', 'vault', 'link', 'sale', 'craft', 'sys', 'mentor', 'desk', 'desk2', 'desk3', 'desk4'].flatMap((set) => (W[set] || W.desk).map((n, i) => tag(`${set} chip${set === 'vault' && i === 3 ? ' off' : ''}`, i, n)))]; dirty = true; });
+  // Labels over the desk, in the page's own type.
+  const box = $('.tags'); const tag = (set, i, name) => { const el = document.createElement('p'); if (name && name.cap) { set = set.replace(' chip', ' cap'); el.textContent = name.cap; } else if (Array.isArray(name)) { el.innerHTML = `<strong>${name[0]}</strong><span>${name[1]}</span>`; el._top = 1; /* a two-line label hangs down from its work instead of growing up over it */ } else el.innerHTML = `<span>${name}</span>`; el.className = set; box.append(el); return { set: set.split(' ')[0], i, el }; };
+  tags = ['offer', 'net', 'vault', 'link', 'sale', 'craft', 'sys', 'mentor', 'desk', 'desk2', 'desk3', 'desk4'].flatMap((set) => (W[set] || W.desk).map((n, i) => tag(`${set} chip${set === 'vault' && i === 3 ? ' off' : ''}`, i, n))); dirty = true;
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0 };
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', (e) => { mouse.tx = (e.clientX / vw) * 2 - 1; mouse.ty = 1 - (e.clientY / vh) * 2; mouse.on = 1; }, { passive: true });
@@ -313,7 +307,7 @@ async function start() {
       const Wd = Math.max(vw, vh * FILM_AR), Hd = Wd / FILM_AR, ox = (vw - Wd) / 2, oy = (vh - Hd) / 2, s0 = [[ox, oy], [ox + Wd, oy], [ox + Wd, oy + Hd], [ox, oy + Hd]];
       MO.box.style.width = `${Wd}px`; MO.box.style.height = `${Hd}px`; MO.box.style.transform = quad(Wd, Hd, s0.flatMap((pt, j) => [mix(pt[0], q[j][0], k), mix(pt[1], q[j][1], k)])); MO.layer.style.setProperty('--k', k.toFixed(3)); const op = MO.e < 1 ? 1 : clamp((heroW - 0.35) / 0.3); MO.cover = op > 0.999; MO.layer.style.opacity = op.toFixed(3); }
 
-    const we = { sen: 0, dept: 0, offer: 0, gates: 0, vault: 0, net: 0, link: 0, sale: 0, craft: 0, sys: 0, mentor: 0, desk: 0, desk2: 0, desk3: 0, desk4: 0 }; if (ka.tags && ka.tags === kb.tags) we[ka.tags] = 1; else { if (ka.tags) we[ka.tags] += clamp(1 - t * 3.2); if (kb.tags) we[kb.tags] += clamp((t - 0.72) / 0.28); }
+    const we = { offer: 0, gates: 0, vault: 0, net: 0, link: 0, sale: 0, craft: 0, sys: 0, mentor: 0, desk: 0, desk2: 0, desk3: 0, desk4: 0 }; if (ka.tags && ka.tags === kb.tags) we[ka.tags] = 1; else { if (ka.tags) we[ka.tags] += clamp(1 - t * 3.2); if (kb.tags) we[kb.tags] += clamp((t - 0.72) / 0.28); }
     tags.forEach(({ set, i: q, el }) => { const w = we[set], an = poses[`${set}Tags`] && poses[`${set}Tags`][q]; if (w <= 0 || !an) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; } const [x, yy, z] = an.p, m = C.vp, cw = m[3] * x + m[7] * yy + m[11] * z + m[15], sx = (m[0] * x + m[4] * yy + m[8] * z + m[12]) / cw, sy = (m[1] * x + m[5] * yy + m[9] * z + m[13]) / cw; el.style.visibility = 'visible'; el.style.opacity = w; const sc = el._s = (el._s || 1) + ((el.classList.contains('on') ? 1.08 : 1) - (el._s || 1)) * (still.matches ? 1 : 1 - Math.exp(-dt * 14)); if (!el._hw) { el._hw = el.offsetWidth / 2; el._hh = el.offsetHeight / 2; } const hw = el._hw * sc + 8, hh = el._hh * sc, px = Math.min(Math.max((sx * 0.5 + 0.5) * vw, hw, el._top && textR ? textR + hw + 6 : 0), vw - hw); let py = (0.5 - sy * 0.5) * vh; const top = small.matches ? 12 : 16; if (el._top) py = Math.min(Math.max(py, 64 + top), vh - hh * 2 - 8 + top); else if (set !== 'sen') py = Math.min(Math.max(py, hh + 64), vh - hh - 8); el.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, ${set === 'sen' ? '-100%' : el._top ? `-${top}px` : '-50%'}) scale(${sc.toFixed(3)})`; });
     if (dirty) { dirty = false; root.classList.add('ready'); }
   }

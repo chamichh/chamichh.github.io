@@ -1,6 +1,6 @@
 // Every pose the 900 sheets take. A pose is one flat array, 20 numbers a sheet: place, bend, turn, size, print, colour, wood, print rectangle.
 import { STRIDE } from './gl.js';
-import { SEN, W } from './words.js';
+import { W } from './words.js';
 import { PHOTO } from './print.js';
 export const N = 900;
 const rnd = (() => { const t = new Float32Array(N * 12); let s = 20261003; for (let i = 0; i < t.length; i++) { s = (s * 1664525 + 1013904223) >>> 0; t[i] = s / 4294967296; } return (i, k) => t[(i * 12 + k) % t.length]; })();
@@ -11,15 +11,13 @@ function put(a, i, { p, q, r = [0, 0, 0], d = [1, 1.414, TH], b = 0, t = 0, c = 
 const gone = (a, i, p) => put(a, i, { p, d: [0, 0, 0] });
 
 // Fixed sheets with a part to play.
-export const FILM = 0, ROW = 1, DOC = 15, GREY = 35, BIG = 36, SMALL = 39, CARD = 110, QUOTE = 116, BOARD = 120, CUT = 334, SLIP = 860;
+export const FILM = 0, DOC = 15, GREY = 35, BIG = 36, SMALL = 39, CARD = 110, QUOTE = 116, BOARD = 120, CUT = 334;
 export const FILM_AR = 1920 / 1060;
 const BS = 1.55, BL = 4.2 * BS, BW = 0.145 * BS, BH = 0.045 * BS, CUTL = 3.1 * BS, OFFL = 1.09 * BS;
 
 export function makePoses(print, layout) {
   const all = {}, pose = (name, fn) => { const a = new Float32Array(N * STRIDE); for (let i = 0; i < N; i++) fn(a, i); all[name] = a; };
   const SZ = layout.sheet, printed = (i) => { const v = rnd(i, 7); return v < 0.5 ? { t: 1, uv: print.docs[i % 19].uv, d: [SZ, 1.414 * SZ, TH] } : v < 0.72 ? { t: 1, uv: print.tables[i % 6], d: [1.414 * SZ, SZ, TH] } : { d: [SZ, 1.414 * SZ, TH] }; };
-
-  const by = W.cases.map((_, i) => i).sort((x, y) => W.cases[x][1] - W.cases[y][1]);
 
   // The storm: thrown across the whole desk and far past its edges, but never over the headline.
   const { unproject, avoid, film } = layout;
@@ -39,16 +37,13 @@ export function makePoses(print, layout) {
   const scene = (name, parts, at = {}) => { const map = new Map(), free = []; for (let i = N - 1; i > 0; i--) if (!Object.values(at).includes(i)) free.push(i); parts.forEach((s, k) => map.set(at[k] ?? free.shift(), s)); if (parts.length > N - 1) console.warn(name, parts.length); pose(name, (a, i) => (map.has(i) ? put(a, i, map.get(i)) : gone(a, i, [(rnd(i, 1) - 0.5) * 6, (rnd(i, 2) - 0.5) * 5, 0.2]))); };
   const INKC = [0.075, 0.09, 0.16], PALE = [0.925, 0.933, 0.953], STONE = [0.8, 0.83, 0.89], SAND = [0.87, 0.89, 0.93], ALUM = [0.74, 0.77, 0.82];
 
-  // The platform as its people see it: one screen, the tools down the side, the cases by deadline. The rows are the same sheets as in the list that follows.
-  const mainRows = (n) => by.slice(0, n).map((r) => ({ uv: print.rowsB[r], hot: W.cases[r][1] <= 7 }));
+  // A desk computer whose screen shows one picture that fills it.
   const computer = (X, Y, turn, S, list, pop) => {
     const A = 1.4, up = rig([X, Y, (0.75 + 2.8 * Math.sin(A)) * S], A, turn, S), on = flat([X, Y, 0], turn, S), o = [];
     list.forEach((rw, j) => o.push(up(0.98, 1.38 - j * 0.535, rw.hot ? 0.16 : 0.07, [5.95, 0.4675, 0.05], { t: 1, c: rw.hot ? BLUE : WHITE, uv: rw.uv })));
     // Round 16: the display has a thin dark bezel with a slightly deeper chin and a housing at the back that the stand holds.
     // A screen-filling picture lights itself (y offset 2 in the shader) and needs no app chrome beneath it, so none of it can show through at the edges.
     const whole = pop && pop.w >= 8; o.push(up(0, -0.05, -0.13, [8.8, 5.7, 0.22], { c: INKC }));
-    if (!whole) { o.push(up(0, 0, 0, [8.4, 5.2, 0.03], { c: PALE }), up(-3.22, 0, 0.02, [1.96, 5.2, 0.03], { c: BLUE }), up(0.98, 2.08, 0.03, [5.95, 0.594, 0.02], { t: 1, uv: PHOTO.head, c: PALE }));
-      PHOTO.nav.forEach((uv, k) => o.push(up(-3.22, 1.9 - k * 0.5, 0.05, [1.84, 0.368, 0.03], { t: 1, uv, c: k ? BLUE : WHITE }))); }
     o.push(up(0, 0.2, -0.42, [5.4, 3.4, 0.4], { c: INKC }));
     // An aluminium stand (a slim neck on a thin foot), a keyboard with real keys whose back edge is a little raised, and a mouse with a curved shell.
     const st = rig([X, Y, 0], PI / 2, turn, S), kb = rig(on(-0.35, -2.45, 0, [1, 1, 1]).p, 0.05, turn, S), ms = flat(on(3.55, -2.45, 0, [1, 1, 1]).p, turn - 0.1, S);
@@ -60,65 +55,8 @@ export function makePoses(print, layout) {
     o.push(rig(mp(0.31, 0.27), -0.27, mT, S)(0, 0, 0, [0.07, 0.17, 0.08], { c: [0.3, 0.32, 0.38] }), rig(mp(0.55, 0.178), -0.49, mT, S)(0, 0, 0, [0.014, 0.27, 0.02], { c: [0.66, 0.69, 0.75] }));
     if (pop && pop.w) { const g = pop.uv[0] >= 2 && pop.uv[1] < 2 ? [pop.uv[0], pop.uv[1] + 2, pop.uv[2], pop.uv[3]] : pop.uv; o.push(whole ? up(pop.u, pop.v, 0.02, [pop.w, pop.h, 0.03], { t: 1, uv: g, c: WHITE }) : up(pop.u, pop.v, pop.z ?? 0.3, [pop.w, pop.h, 0.03], { t: 1, uv: g, c: WHITE })); } return o;
   };
-  const rowAt = Object.fromEntries(Array.from({ length: 8 }, (_, j) => [j, ROW + by[j]]));
-  scene('system', computer(0, 0, 0, 1, mainRows(8)), rowAt);
-  // Three departments, three desks: each screen shows that department's own cases, and each desk has its own things on it.
-  const FOLDER = [[0.86, 0.79, 0.62], [0.64, 0.7, 0.82], [0.93, 0.93, 0.9]];
-  const files = (X, Y, turn, S, n, u, v) => Array.from({ length: n }, (_, k) => flat([X, Y, 0], turn + (rnd(k + n * 7 + 31, 1) - 0.5) * 0.3, S)(u, v, 0.06 + k * 0.11, [2.1, 2.9, 0.1], { c: FOLDER[(k + n) % 3] }));
-  // Round 16: a real mug. Its wall is one sheet rolled into a ring (bend -2π, standing on end), coffee in it (three squares turned 30° apart make a round-enough top) and a handle bent into a half ring.
-  const cup = (X, Y, turn, S, u, v) => {
-    const C = flat([X, Y, 0], turn, S)(u, v, 0, [1, 1, 1]).p, R = 0.3, HC = 0.68, RH = 0.15, cz = Math.cos(turn), sz = Math.sin(turn), COFFEE = [0.3, 0.19, 0.12];
-    const qz = [0, 0, Math.sin(turn / 2), Math.cos(turn / 2)], qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
-    const at = (rr, z) => [C[0] + rr * S * cz, C[1] + rr * S * sz, z * S];
-    return [{ p: at(-R, HC / 2), q: qm(qz, [0, -Math.SQRT1_2, 0, Math.SQRT1_2]), d: [HC * S, 2 * PI * R * S, 0.04 * S], b: -2 * PI, c: WHITE },
-      ...[0, PI / 6, PI / 3].map((t) => ({ p: at(0, HC - 0.08), r: [0, 0, turn + t], d: [0.42 * S, 0.42 * S, 0.02 * S], c: COFFEE })),
-      { p: at(R + RH - 0.03, HC * 0.52), q: qm(qz, [0.5, 0.5, 0.5, 0.5]), d: [0.08 * S, PI * RH * S, 0.05 * S], b: -PI, c: WHITE }]; };
   const E = print.extra;
-  scene('three', [...computer(0.1, -2.9, 0, 0.5, mainRows(8)), ...files(0.1, -2.9, 0, 0.5, 4, 5.9, -2.6),
-    ...computer(-2.4, 1.5, 0.12, 0.5, E.civil), ...files(-2.4, 1.5, 0.12, 0.5, 2, -5.6, -1.4),
-    ...computer(2.45, 1.5, -0.12, 0.5, E.criminal), ...files(2.45, 1.5, -0.12, 0.5, 6, 3.4, -4.9), ...cup(2.45, 1.5, -0.12, 0.5, 5.6, -1.6)], rowAt);
-  all.deptTags = [[0.1, -3.9, 0.2], [-2.4, 1.8, 3.62], [2.45, 1.8, 3.62]].map((p) => ({ p }));
 
-  // Sixty tables, each senator's own.
-  const pile = (a, i, spread) => {
-    const g = i % 60, l = Math.floor(i / 60), col = g % 6, row = Math.floor(g / 6);
-    if (l > 5 || i === FILM) return gone(a, i, [(col - 2.5) * 1.75, (4.5 - row) * 1.28, 0]);
-    const top = l === 5, turn = (rnd(g, 3) - 0.5) * 0.75 * spread;
-    put(a, i, { p: [(col - 2.5) * 1.75 + (rnd(g, 1) - 0.5) * 0.4 * spread, (4.5 - row) * 1.28 + (rnd(g, 2) - 0.5) * 0.34 * spread, 0.012 + l * 0.024], r: [0, 0, turn + (top ? 0 : (rnd(i, 4) - 0.5) * 0.3)], d: [1.5 * (0.86 + rnd(g, 5) * 0.28), 1.06 * (0.86 + rnd(g, 5) * 0.28), 0.018], t: top ? 1 : 0, uv: print.tables[g % 6], b: top ? 0.1 * rnd(g, 6) : 0 });
-  };
-  // Round 14: first the court's work. A desk of the senators' own spreadsheets, on the screen and printed, and a notebook page working out how a case moves.
-  const spread = (x, y, n, s0) => Array.from({ length: n }, (_, k) => ({ p: [x + (rnd(k + s0, 11) - 0.5) * 1.3, y + (rnd(k + s0, 12) - 0.5) * 0.9, 0.02 + k * 0.012], r: [0, 0, (rnd(k + s0, 13) - 0.5) * 0.8], d: [2.6, 1.77, 0.01], t: 1, uv: E.sheets[(k + s0) % 3] }));
-  scene('tables', [...computer(0.9, 1.5, -0.1, 0.5, [], { u: 0, v: 0, w: 8.3, h: 5.1, z: 0.06, uv: E.sheets[1] }), ...spread(-3.6, 0.2, 8, 0), ...spread(4.1, -1.0, 6, 5), { p: [-0.2, -2.5, 0.03], r: [0, 0, 0.1], d: [2.4, 3.36, 0.02], t: 1, uv: E.flow }, { p: [1.25, -2.6, 0.06], r: [0, 0, 0.45], d: [0.08, 1.9, 0.08], c: INKC }, ...files(-3.6, 2.9, 0.25, 0.55, 3, 0, 0), ...cup(4.2, 2.2, 0, 0.55, 0, 0)]);
-
-  // One list: fourteen rows, each a small pile of its own.
-  const rows = (name, slot, opt) => pose(name, (a, i) => {
-    const r = ((i - ROW) % 14 + 14) % 14, l = Math.floor((i - ROW) / 14), top = i >= ROW && i < ROW + 14;
-    if (i === FILM || l > 10) return gone(a, i, [0, (6.5 - slot(r)) * 0.54, 0]);
-    const o = opt(r); put(a, i, { p: [o.x || 0, (6.5 - slot(r)) * 0.54, (o.z || 0) + (top ? 0.2 : 0.012 + (l - 1) * 0.017) ], d: [5.6, 0.44, top ? 0.02 : 0.015], t: top ? (o.t ?? 1) : 0, c: o.c || WHITE, uv: o.uv });
-  });
-  rows('list', (r) => r, (r) => ({ uv: print.rowsA[r] }));
-  rows('mine', (r) => r, (r) => (W.cases[r][2] ? { uv: print.rowsA[r], z: 1.15 } : { uv: print.rowsA[r], t: 0.28, c: [0.79, 0.82, 0.87] }));
-  // Round 14: one register. One screen with the list, the old printouts tied up in a single pile beside it; then the change history opens on the screen.
-  const tied = (x, y) => [...Array.from({ length: 24 }, (_, k) => ({ p: [x + (rnd(k + 40, 1) - 0.5) * 0.06, y + (rnd(k + 40, 2) - 0.5) * 0.06, 0.015 + k * 0.026], r: [0, 0, 0.12 + (rnd(k + 40, 3) - 0.5) * 0.07], d: [2.6, 1.77, 0.02], t: k === 23 ? 1 : 0, uv: k === 23 ? E.sheets[0] : undefined })), ...[-0.6, 0.6].map((o) => ({ p: [x + o * Math.cos(0.12), y + o * Math.sin(0.12), 0.32], r: [0, 0, 0.12], d: [0.07, 1.84, 0.66], c: INKC }))];
-  const regParts = (log) => [...computer(0, 0.6, 0, 0.62, mainRows(8), log ? { u: 1.7, v: -0.5, w: 4.8, h: 3.45, z: 0.34, uv: E.log } : null), ...tied(-3.9, -2.5), ...cup(3.9, -1.6, 0, 0.55, 0, 0)];
-  scene('register', regParts(false), rowAt); scene('urgent', regParts(true), rowAt);
-  // Sorted by deadline: each case stands on its own file, and the nearer its deadline, the higher it stands.
-  pose('stairsOld', (a, i) => {
-    const r = ((i - ROW) % 14 + 14) % 14, l = Math.floor((i - ROW) / 14), k = by.indexOf(r), hot = W.cases[r][1] <= 7, H = 0.3 + (13 - k) * 0.19, y = (6.5 - k) * 0.54;
-    if (i === FILM || l > 10) return gone(a, i, [0, y, 0]);
-    if (l === 0) return put(a, i, { p: [0, y, H + 0.014], d: [5.6, 0.44, 0.026], t: 1, c: hot ? BLUE : WHITE, uv: print.rowsB[r] });
-    put(a, i, { p: [(rnd(i, 1) - 0.5) * 0.03, y + (rnd(i, 2) - 0.5) * 0.015, (l - 0.5) / 10 * H], d: [5.5, 0.42, (H / 10) * 0.88], c: hot ? [0.84, 0.87, 0.98] : WHITE });
-  });
-
-  // Management: one sheet is one day. Blue slips in front are overdue cases.
-  const stacks = (name, set, gap, w) => pose(name, (a, i) => {
-    const X = (k) => (k - (set.length - 1) / 2) * gap; let k = 0, l = i - 1; while (k < set.length && l >= set[k][0]) { l -= set[k][0]; k++; }
-    if (i >= SLIP && i < SLIP + 10) { let s = i - SLIP, q = 0; while (q < set.length && s >= set[q][1]) { s -= set[q][1]; q++; } return q < set.length ? put(a, i, { p: [X(q) - w * 0.34 + s * w * 0.17, -w * 0.98, 0.02 + s * 0.012], r: [0, 0, 0.12 - s * 0.05], d: [w * 0.28, w * 0.4, 0.02], c: BLUE }) : gone(a, i, [0, -1, 0]); }
-    if (i === FILM || k >= set.length) return gone(a, i, [X(i % set.length), 0, 0.3]);
-    put(a, i, { p: [X(k) + (rnd(i, 1) - 0.5) * 0.05, (rnd(i, 2) - 0.5) * 0.05, 0.028 + l * 0.056], r: [0, 0, (rnd(i, 3) - 0.5) * 0.09], d: [w, w * 1.3, 0.04] });
-  });
-  stacks('sen', SEN, 1.28, 0.92);
-  all.senTags = SEN.map((d, k) => ({ p: [(k - 2.5) * 1.28, 0.2, d[0] * 0.056 + 0.1], v: d }));
 
   // A public tool: the decisions stream off the desk and out of sight. The court's own server: a walled case that keeps every one of them.
   const LK = 260, paperOf = (i) => (i === DOC ? print.big.uv : print.docs[i % 19].uv), isFile = (i) => (i >= DOC && i < DOC + 20) || (i > QUOTE && i < QUOTE + LK - 20);
@@ -432,8 +370,8 @@ export function makePoses(print, layout) {
   // Home: a heap, then one square stack.
   // Round 15: five printed papers lie buried in the messy heap, one for each familiar situation. Hovering a line pulls its paper out: sideways from under the others (go, never towards the text on the left), then up to the reader (main.js).
   const NEED = [
-    { i: 520, uv: E.sheets[0], d: [2.9, 1.97], at: [-1.35, -0.95], r: 0.35, go: [0.25, -1.7] },
-    { i: 600, uv: print.docs[0].uv, d: [2, 2.83], at: [1.25, -1.15], r: -0.4, go: [1.0, -1.4] },
+    { i: 520, uv: print.docs[0].uv, d: [2, 2.83], at: [-1.35, -0.95], r: 0.35, go: [0.25, -1.7] },
+    { i: 600, uv: print.docs[4].uv, d: [2, 2.83], at: [1.25, -1.15], r: -0.4, go: [1.0, -1.4] },
     { i: 560, uv: print.quote, d: [2, 2.83], at: [-1.65, 0.55], r: 0.6, go: [-0.2, 1.9] },
     { i: 640, uv: PHOTO.site, d: [2.9, 1.81], at: [1.6, 0.45], r: -0.3, go: [1.9, 0.35] },
     { i: 680, uv: PHOTO.cls, d: [2.9, 1.54], at: [0.15, -1.35], r: 0.15, go: [0.3, -1.6] },
@@ -456,9 +394,9 @@ export function makePoses(print, layout) {
   // 3, the work on the desk: one thing from each project, squared up, the way a craftsman lays out his tools.
   // Round 15: four works, two by two. The timber warehouse's assistant is one work: its phone lies on a pack of boards, as in the night scene further down. The film is the training (it lands where the class photo was).
   { const o = [], at = {}, pin = (i, part) => { at[o.length] = i; o.push(part); }, M = !!layout.small;
-    // Round 15b: six works. On the top row what runs (the assistant, the Supreme Court's platform, cvk.lv), on the bottom row the document and the teaching (the anonymiser, the training film, the mentor's badge). On a phone two by three.
+    // Round 15b: six works. On the top row what runs (the assistant, the Supreme Court's tools, cvk.lv), on the bottom row the document and the teaching (the anonymiser, the training film, the mentor's badge). On a phone two by three.
     const L = M ? { ph: [-1.75, 2.15], court: [1.45, 2.3], doc: [-1.75, -2.1], site: [1.45, -1.95], badge: [-1.75, -5.85], film: [1.45, -5.75] } : { ph: [-3.3, 1.95], court: [0.05, 2.15], site: [3.6, 2.25], doc: [-3.3, -2.2], film: [0.05, -1.95], badge: [3.6, -2.05] }, FW = 2.95;
-    // The court's platform on a tablet lying flat; the badge with its lanyard in a loose loop beside it (towards the middle of the desk).
+    // The court's tools on a tablet lying flat; the badge with its lanyard in a loose loop beside it (towards the middle of the desk).
     o.push({ p: [L.court[0], L.court[1], 0.04], r: [0, 0, -0.03], d: [2.62, 1.68, 0.08], c: INKC }, { p: [L.court[0], L.court[1], 0.085], r: [0, 0, -0.03], d: [2.46, 1.54, 0.01], t: 1, uv: E.atHome });
     // Mentoring as it happens: the team's idea sketch with the mentor's blue pen on it, two sticky notes with the mentor's questions, a pen, and the mentor's badge on its lanyard on top. On a phone mirrored and a little smaller.
     { const [bx, by] = L.badge, sg = 1, du = M ? 0.1 : 0, S = M ? 0.84 : 1, at = (u, v, z, d, r, e = {}) => ({ p: [bx + (u + du) * S, by + v * S, z], r: [0, 0, r], d: [d[0] * S, d[1] * S, d[2]], ...e });
@@ -481,7 +419,7 @@ export function makePoses(print, layout) {
     all.deskTags = [[L.ph[0], L.ph[1] - 1.95], [L.doc[0], L.doc[1] - 1.6], null, [L.site[0], L.site[1] - 1.15], [L.film[0], L.film[1] - 1.1], [L.court[0], L.court[1] - (M ? 1.36 : 1.12)], [L.badge[0] + 0.1, L.badge[1] - 1.22], [M ? -0.15 : 0.15, M ? 4.6 : 4.35]].map((t) => (t ? { p: [t[0], t[1], 0.1] } : null));
     // Round 13: the desk is clickable. Each work knows its footprint, how tall it stands, the section it opens and its label.
     // In reading order, so the keyboard goes along the rows.
-    const IT = { ph: { c: L.ph, h: [0.95, 1.7], z: 0.42, to: 'sales', tag: 0 }, doc: { c: L.doc, h: [0.92, 1.28], z: 0.1, to: 'anon', tag: 1 }, site: { c: L.site, h: [1.45, 0.92], z: 0.05, to: 'cvk', tag: 3 }, film: { c: L.film, h: [FW / 2 + 0.03, FW / FILM_AR / 2 + 0.03], z: 0.05, to: 'services', tag: 4 }, court: { c: L.court, h: [1.33, 0.86], z: 0.1, to: 'work', tag: 5 }, badge: { c: [L.badge[0] + 0.12, L.badge[1] + 0.1], h: [M ? 1.3 : 1.5, M ? 1.0 : 1.15], z: 0.07, to: 'mentor', tag: 6 } };
+    const IT = { ph: { c: L.ph, h: [0.95, 1.7], z: 0.42, to: 'sales', tag: 0 }, doc: { c: L.doc, h: [0.92, 1.28], z: 0.1, to: 'anon', tag: 1 }, site: { c: L.site, h: [1.45, 0.92], z: 0.05, to: 'cvk', tag: 3 }, film: { c: L.film, h: [FW / 2 + 0.03, FW / FILM_AR / 2 + 0.03], z: 0.05, to: 'services', tag: 4 }, court: { c: L.court, h: [1.33, 0.86], z: 0.1, to: 'ai-tools', tag: 5 }, badge: { c: [L.badge[0] + 0.12, L.badge[1] + 0.1], h: [M ? 1.3 : 1.5, M ? 1.0 : 1.15], z: 0.07, to: 'mentor', tag: 6 } };
     all.deskItems = { 'h-desk': (M ? ['ph', 'court', 'doc', 'site', 'badge', 'film'] : ['ph', 'court', 'site', 'doc', 'film', 'badge']).map((k) => IT[k]) };
     all.redact = { first: BIG, n: print.big.names.length }; }
   // The same works, laid out three other ways: L names where each one lies, the rest of the desk stays empty.
@@ -495,7 +433,7 @@ export function makePoses(print, layout) {
     scene(name, o, at); all.deskItems[name] = items; all[`${set}Tags`] = tg.map((t) => (t ? { p: [t[0], t[1], 0.1] } : null)); };
   // C, the big screen: the film in the middle of the desk, the works around it.
   deskScene('h-big', 'desk2', { film: [0.4, 0.05, 5.2], site: [-4.2, 1.35, 0.82, 0.05], doc: [-4.0, -1.45, 1.25, -0.04], comp: [4.75, 1.2, 0.95], wood: [4.85, -1.45] });
-  // D, the anonymised page: one ruling, large, its names being covered; the register and cvk.lv half out of the frame.
+  // D, the anonymised page: one ruling, large, its names being covered; the phone and cvk.lv half out of the frame.
   deskScene('h-anon', 'desk3', { doc: [1.3, -0.35, 3.3, -0.05], comp: [-2.7, 1.4, 0.9], site: [-2.9, -1.55, 0.9, 0.07] });
   // E, the person: three works in a row at the foot of the film.
   deskScene('h-dock', 'desk4', { comp: [-2.45, 0, 0.7], doc: [0, 0, 1.3], site: [2.45, 0.05, 0.78] });
