@@ -36,6 +36,8 @@ const LV = {
  "anon.fact": "vārdu rīks atrod un anonimizē pats jau pirmajā reizē. Pārējos cilvēks atzīmē ar roku turpat rīkā. Vienlaikus var apstrādāt 20 failus.",
  "anon.num": "98 %",
  "anon.you": "Tādu pašu rīku varu uzstādīt jūsu serverī. Tad līgumi un klientu dati paliek pie jums.",
+ "study.h": "Tiesā katram vajag ko citu",
+ "study.p": "Senatori, viņu palīgi un darbinieki strādā ar tiem pašiem nolēmumiem, bet katrs savā veidā. Pirms sāku būvēt, izpētīju, kas katram aizņem laiku.",
  "more.h": "Tiesai veidoju arī citus rīkus",
  "more.p": "Tie palīdz atrast līdzīgus argumentus un judikatūru. Jautāts par būtiskākajām pārmaiņām tiesas darbā, Augstākās tiesas priekšsēdētājs kā pirmo minēja mākslīgā intelekta rīku ieviešanu (<a href=\"https://www.lsm.lv/raksts/zinas/latvija/14.04.2025-augstakas-tiesas-priekssedetaja-amatam-uz-otro-terminu-virza-strupisu.a595147/\" target=\"_blank\" rel=\"noopener\">LSM, 14.04.2025.</a>).",
  "cvk.st": "Šī ir Centrālās vēlēšanu komisijas jaunā mājaslapa, kurā publicē Saeimas vēlēšanu rezultātus. Projektēju un izstrādāju to no sākuma līdz beigām.",

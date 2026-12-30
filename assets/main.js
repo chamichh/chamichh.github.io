@@ -29,8 +29,9 @@ const KEYS = {
   cover: { pose: 'cover', tone: 'ink', cam: { look: [0, 0.75, 0], fit: [5.5, 5.9], fitS: [5.6, 7.4], lookS: [0, 0, 0], reg: R, pitch: 0.3, yaw: 0.14 }, slam: 1 },
   twenty: { pose: 'twenty', tone: 'ink', cam: { look: [0, 0, 0], fit: [6.3, 6.9], reg: R }, lift: 0.4 },
   done: { pose: 'done', tone: 'ink', cam: { look: [0, 0, 1.3], fit: [5.2, 5.6], reg: R, pitch: 0.86, yaw: 0.5 } },
-  // Round 21: the court's other tools; the anonymised ruling stays, seen from further back.
-  more: { pose: 'done', tone: 'ink', cam: { look: [0, 0.1, 1.0], fit: [7.2, 7.6], reg: R, pitch: 0.62, yaw: 0.3 } },
+  // Round 22: the court's work as its people do it, then the same tools on three desks (the senators', their assistants', the staff's).
+  study: { pose: 'study', tone: 'court', cam: { look: [0.2, -0.1, 0.9], fit: [10.2, 7.6], fitS: [11.4, 9.6], reg: R, pitch: 0.92, yaw: 0.2 }, sun: [-0.62, -0.95, 1.05] },
+  more: { pose: 'kit', tone: 'court', cam: { look: [0.2, -0.9, 1.3], fit: [9.4, 8.4], fitS: [12.4, 9.4], reg: R, pitch: 0.94, yaw: 0.14 }, tags: 'role', sun: [-0.62, -0.95, 1.05] },
   drawer: { pose: 'drawer', tone: 'court', cam: { look: [0, -0.1, 0.5], fit: [4.7, 4.9], reg: R, pitch: 0.92, yaw: 0.34 }, sun: [-0.55, -0.95, 1.1] },
   seats: { pose: 'seats', tone: 'red', cam: { look: [0, 0.5, 0.3], fit: [9.2, 6.4], reg: R, pitch: 0.62 } },
   site: { pose: 'aside', tone: 'red', cam: { look: [0, 0.5, 0.3], fit: [9.2, 6.4], reg: R, pitch: 0.3 } },
@@ -127,7 +128,7 @@ async function start() {
 
   // Labels over the desk, in the page's own type.
   const box = $('.tags'); const tag = (set, i, name) => { const el = document.createElement('p'); if (name && name.cap) { set = set.replace(' chip', ' cap'); el.textContent = name.cap; } else if (Array.isArray(name)) { el.innerHTML = `<strong>${name[0]}</strong><span>${name[1]}</span>`; el._top = 1; /* a two-line label hangs down from its work instead of growing up over it */ } else el.innerHTML = `<span>${name}</span>`; el.className = set; box.append(el); return { set: set.split(' ')[0], i, el }; };
-  tags = ['offer', 'net', 'vault', 'link', 'sale', 'craft', 'sys', 'mentor', 'desk', 'desk2', 'desk3', 'desk4'].flatMap((set) => (W[set] || W.desk).map((n, i) => tag(`${set} chip${set === 'vault' && i === 3 ? ' off' : ''}`, i, n))); dirty = true;
+  tags = ['role', 'offer', 'net', 'vault', 'link', 'sale', 'craft', 'sys', 'mentor', 'desk', 'desk2', 'desk3', 'desk4'].flatMap((set) => (W[set] || W.desk).map((n, i) => tag(`${set} chip${set === 'vault' && i === 3 ? ' off' : ''}`, i, n))); dirty = true;
 
   const mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0 };
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('pointermove', (e) => { mouse.tx = (e.clientX / vw) * 2 - 1; mouse.ty = 1 - (e.clientY / vh) * 2; mouse.on = 1; }, { passive: true });
@@ -307,7 +308,7 @@ async function start() {
       const Wd = Math.max(vw, vh * FILM_AR), Hd = Wd / FILM_AR, ox = (vw - Wd) / 2, oy = (vh - Hd) / 2, s0 = [[ox, oy], [ox + Wd, oy], [ox + Wd, oy + Hd], [ox, oy + Hd]];
       MO.box.style.width = `${Wd}px`; MO.box.style.height = `${Hd}px`; MO.box.style.transform = quad(Wd, Hd, s0.flatMap((pt, j) => [mix(pt[0], q[j][0], k), mix(pt[1], q[j][1], k)])); MO.layer.style.setProperty('--k', k.toFixed(3)); const op = MO.e < 1 ? 1 : clamp((heroW - 0.35) / 0.3); MO.cover = op > 0.999; MO.layer.style.opacity = op.toFixed(3); }
 
-    const we = { offer: 0, gates: 0, vault: 0, net: 0, link: 0, sale: 0, craft: 0, sys: 0, mentor: 0, desk: 0, desk2: 0, desk3: 0, desk4: 0 }; if (ka.tags && ka.tags === kb.tags) we[ka.tags] = 1; else { if (ka.tags) we[ka.tags] += clamp(1 - t * 3.2); if (kb.tags) we[kb.tags] += clamp((t - 0.72) / 0.28); }
+    const we = { role: 0, offer: 0, gates: 0, vault: 0, net: 0, link: 0, sale: 0, craft: 0, sys: 0, mentor: 0, desk: 0, desk2: 0, desk3: 0, desk4: 0 }; if (ka.tags && ka.tags === kb.tags) we[ka.tags] = 1; else { if (ka.tags) we[ka.tags] += clamp(1 - t * 3.2); if (kb.tags) we[kb.tags] += clamp((t - 0.72) / 0.28); }
     tags.forEach(({ set, i: q, el }) => { const w = we[set], an = poses[`${set}Tags`] && poses[`${set}Tags`][q]; if (w <= 0 || !an) { if (el.style.visibility !== 'hidden') el.style.visibility = 'hidden'; return; } const [x, yy, z] = an.p, m = C.vp, cw = m[3] * x + m[7] * yy + m[11] * z + m[15], sx = (m[0] * x + m[4] * yy + m[8] * z + m[12]) / cw, sy = (m[1] * x + m[5] * yy + m[9] * z + m[13]) / cw; el.style.visibility = 'visible'; el.style.opacity = w; const sc = el._s = (el._s || 1) + ((el.classList.contains('on') ? 1.08 : 1) - (el._s || 1)) * (still.matches ? 1 : 1 - Math.exp(-dt * 14)); if (!el._hw) { el._hw = el.offsetWidth / 2; el._hh = el.offsetHeight / 2; } const hw = el._hw * sc + 8, hh = el._hh * sc, px = Math.min(Math.max((sx * 0.5 + 0.5) * vw, hw, el._top && textR ? textR + hw + 6 : 0), vw - hw); let py = (0.5 - sy * 0.5) * vh; const top = small.matches ? 12 : 16; if (el._top) py = Math.min(Math.max(py, 64 + top), vh - hh * 2 - 8 + top); else if (set !== 'sen') py = Math.min(Math.max(py, hh + 64), vh - hh - 8); el.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px) translate(-50%, ${set === 'sen' ? '-100%' : el._top ? `-${top}px` : '-50%'}) scale(${sc.toFixed(3)})`; });
     if (dirty) { dirty = false; root.classList.add('ready'); }
   }

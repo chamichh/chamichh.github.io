@@ -56,6 +56,28 @@ export function makePoses(print, layout) {
     if (pop && pop.w) { const g = pop.uv[0] >= 2 && pop.uv[1] < 2 ? [pop.uv[0], pop.uv[1] + 2, pop.uv[2], pop.uv[3]] : pop.uv; o.push(whole ? up(pop.u, pop.v, 0.02, [pop.w, pop.h, 0.03], { t: 1, uv: g, c: WHITE }) : up(pop.u, pop.v, pop.z ?? 0.3, [pop.w, pop.h, 0.03], { t: 1, uv: g, c: WHITE })); } return o;
   };
   const E = print.extra;
+  // Round 22: folders in three colours, stacked a little askew; a real mug (its wall one sheet rolled into a ring, coffee in it, a handle bent into a half ring).
+  const FOLDER = [[0.86, 0.79, 0.62], [0.64, 0.7, 0.82], [0.93, 0.93, 0.9]];
+  const files = (X, Y, turn, S, n, u, v) => Array.from({ length: n }, (_, k) => flat([X, Y, 0], turn + (rnd(k + n * 7 + 31, 1) - 0.5) * 0.3, S)(u, v, 0.06 + k * 0.11, [2.1, 2.9, 0.1], { c: FOLDER[(k + n) % 3] }));
+  const cup = (X, Y, turn, S, u, v) => {
+    const C = flat([X, Y, 0], turn, S)(u, v, 0, [1, 1, 1]).p, R = 0.3, HC = 0.68, RH = 0.15, cz = Math.cos(turn), sz = Math.sin(turn), COFFEE = [0.3, 0.19, 0.12];
+    const qz = [0, 0, Math.sin(turn / 2), Math.cos(turn / 2)], qm = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+    const at = (rr, z) => [C[0] + rr * S * cz, C[1] + rr * S * sz, z * S];
+    return [{ p: at(-R, HC / 2), q: qm(qz, [0, -Math.SQRT1_2, 0, Math.SQRT1_2]), d: [HC * S, 2 * PI * R * S, 0.04 * S], b: -2 * PI, c: WHITE },
+      ...[0, PI / 6, PI / 3].map((t) => ({ p: at(0, HC - 0.08), r: [0, 0, turn + t], d: [0.42 * S, 0.42 * S, 0.02 * S], c: COFFEE })),
+      { p: at(R + RH - 0.03, HC * 0.52), q: qm(qz, [0.5, 0.5, 0.5, 0.5]), d: [0.08 * S, PI * RH * S, 0.05 * S], b: -PI, c: WHITE }]; };
+  const shot = (uv) => ({ u: 0, v: 0, w: 8.3, h: 5.1, uv });
+  // Round 22: first the court's work, as its people do it. A draft on the screen with a senator's questions in the margin, the case law an assistant
+  // has marked up on the left, the staff's figures on the right, and in front a notebook page working out who needs what.
+  const strew = (x, y, n, s0, uv, d) => Array.from({ length: n }, (_, k) => ({ p: [x + (rnd(k + s0, 11) - 0.5) * 1.3, y + (rnd(k + s0, 12) - 0.5) * 0.9, 0.02 + k * 0.012], r: [0, 0, (rnd(k + s0, 13) - 0.5) * 0.8], d, t: 1, uv: uv(k) }));
+  scene('study', [...computer(0.9, 1.5, -0.1, 0.5, [], shot(E.draft)), ...strew(-3.6, 0.2, 8, 0, (k) => E.read[k % 2], [1.84, 2.6, 0.01]), ...strew(3.75, -1.25, 6, 5, () => E.figs, [2.6, 1.77, 0.01]),
+    { p: [-0.2, -2.5, 0.03], r: [0, 0, 0.1], d: [2.4, 3.36, 0.02], t: 1, uv: E.who }, { p: [1.7, -2.75, 0.06], r: [0, 0, 0.45], d: [0.08, 1.9, 0.08], c: [0.075, 0.09, 0.16] },
+    ...files(-3.6, 2.9, 0.25, 0.55, 3, 0, 0), ...cup(4.2, 2.2, 0, 0.55, 0, 0)]);
+  // Then one set of tools, three desks: the senators' in front, their assistants' and the staff's behind. Each screen has the same tools down the side and a different one open.
+  scene('kit', [...computer(0.1, -2.9, 0, 0.5, [], shot(E.kit[0])), ...files(0.1, -2.9, 0, 0.5, 4, 5.9, -2.6),
+    ...computer(-2.4, 1.5, 0.12, 0.5, [], shot(E.kit[1])), ...files(-2.4, 1.5, 0.12, 0.5, 2, -5.6, -1.4),
+    ...computer(2.45, 1.5, -0.12, 0.5, [], shot(E.kit[2])), ...files(2.45, 1.5, -0.12, 0.5, 6, 3.4, -4.9), ...cup(2.45, 1.5, -0.12, 0.5, 5.6, -1.6)]);
+  all.roleTags = [[0.1, -3.9, 0.2], [-2.4, 1.8, 3.62], [2.45, 1.8, 3.62]].map((p) => ({ p }));
 
 
   // A public tool: the decisions stream off the desk and out of sight. The court's own server: a walled case that keeps every one of them.
