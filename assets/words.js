@@ -38,7 +38,7 @@ export const W = {
     // Round 22: the court as its people work. A draft with a senator's questions in the margin, the rulings an assistant marks up, the staff's figures,
     // a notebook page that sorts out who needs what, and then one set of tools that three kinds of people open, each at their own tool.
     role: ['Senators', 'Senators’ assistants', 'Court staff'],
-    draft: { t: 'Draft judgment', tb: ['File', 'Edit', 'Insert', 'Review'], c: ['Has the Senate ruled on this before?', 'A similar argument?'] },
+    draft: { t: 'Draft judgment', tb: ['File', 'Edit', 'Insert', 'Review'], c: ['Has the Senate ruled on this?', 'A similar argument?'] },
     read: { t: 'Judgment of the Senate', place: 'Rīga, 2021', mark: 'see also' },
     figs: { t: 'Statistics 2025', s: 'Rulings published by month' },
     who: { t: 'Who needs what?', r: [['Senator', 'similar arguments'], ['Assistant', 'case law'], ['Staff', 'figures']], q: 'all in one place?' },
